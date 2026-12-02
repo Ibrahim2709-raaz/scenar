@@ -1,16 +1,21 @@
-
-name: Build SCENAR Android APK
+name: Android CI
 
 on:
   push:
+    branches: [main]
+  pull_request:
     branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  build-apk:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 30
 
@@ -23,6 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
@@ -30,14 +36,25 @@ jobs:
       - name: Install Android API 37
         run: sdkmanager 'platforms;android-37' 'build-tools;37.0.0' 'platform-tools'
 
-      - name: Build debug APK
-        run: |
-          chmod +x gradlew
-          ./gradlew --no-daemon assembleDebug
+      - name: Make Gradle wrapper executable
+        run: chmod +x gradlew
 
-      - name: Upload APK
+      - name: Run unit tests and build APK
+        run: ./gradlew --no-daemon testDebugUnitTest assembleDebug
+
+      - name: Upload unit-test report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: SCENAR-unit-test-report
+          path: app/build/reports/tests/testDebugUnitTest/
+          if-no-files-found: warn
+
+      - name: Upload debug APK
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: SCENAR-debug-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+          retention-days: 14
