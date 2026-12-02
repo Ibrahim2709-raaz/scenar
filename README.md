@@ -1,107 +1,139 @@
 # SCENAR
 
+**Winner — Best Use of AI, AppFusion Hackathon (November 2026)**
+
 AI-assisted emergency incident reporting for victims, witnesses, and first responders.
 
-## The problem
+[![Android CI](https://github.com/Ibrahim2709-raaz/scenar/actions/workflows/main.yml/badge.svg)](https://github.com/Ibrahim2709-raaz/scenar/actions/workflows/main.yml)
+[![Release](https://img.shields.io/github/v/release/Ibrahim2709-raaz/scenar?display_name=tag)](https://github.com/Ibrahim2709-raaz/scenar/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white)](#getting-started)
 
-During an emergency, frightened or injured people may give incomplete, disorganized information. SCENAR turns that input into a clear incident report that the user can verify before it is shared with responders.
+> [!IMPORTANT]
+> SCENAR is a hackathon prototype. It does not contact emergency services, diagnose medical conditions, or provide treatment advice. Dispatch, contact notifications, and facilities are simulated unless explicitly stated otherwise.
 
-## Weekend MVP
+## Why SCENAR
 
-The submission-ready target is an end-to-end flow:
+During an emergency, frightened or injured people may provide incomplete, disorganized information. SCENAR turns a spoken or typed description into a structured incident report, asks focused follow-up questions, and requires the reporter to review and correct every field before a simulated responder handoff.
 
-1. Start an emergency report.
-2. Speak or type what happened.
-3. Use AI to extract victims, injuries, hazards, location clues, and missing information.
-4. Ask short follow-up questions.
-5. Let the user correct and confirm the report.
-6. Submit it to a simulated responder dashboard.
+The project won **Best Use of AI** at the **AppFusion Hackathon** for combining controlled AI extraction with human verification, explicit uncertainty, privacy-aware sharing, and an offline-safe fallback.
 
-Unknown information must remain unknown. SCENAR does not diagnose conditions or generate treatment advice.
+## Product flow
 
-## Milestones
+```text
+Speak or type an incident
+        ↓
+Structured extraction + validation
+        ↓
+Human review and correction
+        ↓
+Consent-aware simulated responder handoff
+```
 
-- **V0 — Interactive concept:** clickable reporting and responder flow.
-- **V1 — Working report:** guided questions, GPS, medical profile, editable report, and simulated submission without AI.
-- **V2 — AI-powered MVP:** structured extraction, follow-up questions, validation, and offline/API failure handling.
-- **V3 — Dispatch experience:** responder dashboard, status updates, consented medical flags, and contact notification simulation.
-- **V4 — Routing:** nearby emergency facilities, maps, and static sourced guidance.
-- **V5 — Offline rescue experiment:** Bluetooth Low Energy beacon and queued reports.
+### Core capabilities
 
-V2 is the weekend success threshold. Later versions begin only after the current version is tested, recorded, and stable.
+- Guided voice or text emergency intake
+- Structured extraction of incident type, victims, injuries, hazards, location clues, and missing information
+- Human-in-the-loop review before submission
+- Deterministic offline fallback when the AI endpoint or network is unavailable
+- Consent-aware medical profile and emergency-contact handling
+- Simulated responder queue, priority display, incident status timeline, and field notes
+- Schematic map and fictional nearby-facility experiment
+- Experimental privacy-safe Bluetooth Low Energy rescue beacon
 
-## Team ownership
+## Architecture
 
-- **Technical lead:** architecture, report schema, AI pipeline, validation, integration, releases.
-- **Victim app:** reporting flow, voice/text UI, GPS, review screen, accessibility, error states.
-- **Responder experience:** dashboard, status updates, map, testing, demo video, and presentation assets.
+SCENAR is a native Android application built with Java, XML layouts, Material 3, and a single-activity fragment flow.
 
-## Project contributions
+- `IncidentReport` is the shared contract across victim, AI, and responder features.
+- `IncidentAiService` isolates the UI from the configured AI provider.
+- `RealIncidentAiService` performs parsing, validation, and fallback orchestration.
+- `DeterministicIncidentService` keeps the primary demo flow usable without a network or API key.
+- `IncidentRepository` holds the current prototype report in memory.
+- The Android client calls a backend boundary; provider credentials are never stored in the app.
 
-### Ibrahim Salman — Technical lead, AI, and integration
+## Safety and privacy boundaries
 
-- Defined the application architecture, shared incident contracts, milestone plan, and integration workflow.
-- Built and integrated the OpenAI-backed incident-structuring pipeline, JSON parsing, validation, secure backend boundary, and deterministic offline fallback.
-- Added transparent AI loading, retry, failure, and fallback states so users can identify how each report was generated.
-- Led the product-wide UI redesign and built the branded home, splash experience, encrypted emergency profile storage, and privacy-safe BLE rescue-beacon prototype.
-- Coordinated cross-feature integration, pull-request reviews, regression testing, and release preparation.
+- Unknown information stays unknown; the system does not invent missing values.
+- The reporter reviews and can correct all extracted fields.
+- Medical information is shown to the responder view only with explicit consent.
+- AI failure, retry, and fallback states are visible to the user.
+- Authority dispatch and contact notifications remain clearly labelled simulations.
+- Bluetooth rescue mode remains experimental until validated on physical devices.
+- The release APK defaults to the deterministic local service unless a deployment supplies an approved HTTPS backend.
 
-### Fahad Shaikh — Victim reporting experience
+## Getting started
 
-- Built the guided victim-reporting flow for typed or dictated incident descriptions.
-- Added location capture, editable structured reports, validation, export, and preservation of user corrections.
-- Implemented consent-aware victim handoff, hospital and map routing, and user-controlled sharing of location and medical information.
-- Connected the encrypted emergency profile and emergency-contact preferences to the report review and handoff flow.
-- Added unit and instrumentation coverage for the victim journey, consent behavior, routing, and profile integration.
+### Requirements
 
-### Ubaidullah Wajid — Responder experience
+- Android Studio with Android SDK 37
+- JDK 17 or newer
+- Android device or emulator running API 26 or newer
 
-- Built the consent-aware responder dashboard, incident queue, incident details, priority presentation, and simulated lifecycle controls.
-- Added responder mapping, emergency-facility selection, routing information, and safe behavior when GPS data is unavailable.
-- Integrated the dashboard with shared dispatch, consent, facility, and status models instead of duplicating feature-specific contracts.
-- Added privacy and safety handling for withheld medical information, missing coordinates, simulated notifications, and BLE payload previews.
-- Added responder-focused tests, demo guidance, and presentation support.
+### Run locally
 
-### AI-assisted development
+1. Clone the repository.
+2. Open the repository root in Android Studio.
+3. Allow Gradle to sync.
+4. Run the `app` configuration on an emulator or device.
 
-Codex and Claude were used as development assistants for code generation, review, debugging, and documentation. The human team selected the product direction, owned the implementation decisions, reviewed the generated work, and tested the final application.
-
-## Safety boundaries
-
-- The user reviews and corrects AI output before submission.
-- AI uncertainty and missing data are shown explicitly.
-- A deterministic form remains available if AI or internet access fails.
-- Medical information is shared only with consent.
-- Authority dispatch is simulated unless an approved real integration exists.
-- Bluetooth rescue mode is experimental until validated on physical devices.
-
-## Current status
-
-The repository contains a native Android skeleton built with Java, XML layouts,
-Material 3 and a single-activity fragment flow. A deterministic fake AI service
-supports the complete prototype path without requiring an API key or network:
+The complete prototype flow works without an API key:
 
 ```text
 Home → Report emergency → Review and correct → Responder incident view
 ```
 
-### Shared contracts
+Debug builds can use a local backend at `http://10.0.2.2:3000/api/incident`. The backend must return a validated `IncidentReport` JSON object directly. Release builds do not embed an endpoint or provider secret.
 
-- `IncidentReport` is the common model used by every feature area.
-- `IncidentAiService` is the boundary between the interface and AI provider.
-- `FakeIncidentAiService` supplies stable sample output during parallel work.
-- `IncidentRepository` holds the current prototype report in memory.
+## Verification
 
-### Build
-
-Open the repository root in Android Studio, allow Gradle to sync, then run the
-`app` configuration on an API 26 or newer emulator or Android device.
-
-From a Windows terminal, the verification command is:
+Run the unit tests and assemble the debug APK:
 
 ```powershell
-.\gradlew.bat testDebugUnitTest assembleDebug
+.\gradlew.bat --no-daemon testDebugUnitTest assembleDebug
 ```
 
-The responder screen and dispatch status are simulations. The current build
-does not contact emergency services.
+GitHub Actions runs the same verification for pushes and pull requests. Successful main-branch runs publish a downloadable debug APK artifact.
+
+## Team and contributions
+
+### Ibrahim Salman — Technical lead, AI, and integration
+
+- Defined the architecture, shared incident contracts, milestone plan, and integration workflow.
+- Built and integrated the incident-structuring pipeline, JSON parsing, validation, secure backend boundary, and deterministic offline fallback.
+- Added transparent AI loading, retry, failure, and fallback states.
+- Led the product-wide UI redesign and built the branded home, splash experience, encrypted emergency-profile storage, and BLE rescue-beacon prototype.
+- Coordinated cross-feature integration, pull-request reviews, regression testing, and release preparation.
+
+### Fahad Shaikh — Victim reporting experience
+
+- Built the guided victim-reporting flow, location capture, editable review, validation, and export.
+- Added consent-aware handoff, routing, and user-controlled location and medical-information sharing.
+- Added unit and instrumentation coverage for the victim journey and profile integration.
+
+### Ubaidullah Wajid — Responder experience
+
+- Built the responder dashboard, incident queue and details, priority presentation, and simulated lifecycle controls.
+- Added responder mapping, facility selection, routing information, and missing-location handling.
+- Added responder-focused tests, demo guidance, and presentation support.
+
+AI development assistants, including Codex and Claude, supported code generation, review, debugging, and documentation. The human team selected the product direction, owned implementation decisions, reviewed generated work, and tested the application.
+
+## Project documentation
+
+- [Contribution workflow](CONTRIBUTING.md)
+- [Demo recording and screenshot guide](docs/DEMO_RECORDING_GUIDE.md)
+- [Presentation draft](docs/PRESENTATION_DRAFT.md)
+- [Timing rehearsals](docs/TIMING_REHEARSALS.md)
+
+## Roadmap
+
+- Add verified product screenshots and a concise demonstration video
+- Validate the BLE prototype on multiple physical Android devices
+- Replace the in-memory repository with durable, encrypted storage
+- Add an authenticated backend deployment and end-to-end contract tests
+- Research integration requirements for NENA i3 / NG911 systems
+
+## License
+
+Licensed under the [MIT License](LICENSE). This license applies to the source code only and does not imply certification or approval for production emergency-service use.
