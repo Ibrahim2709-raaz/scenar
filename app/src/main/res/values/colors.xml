@@ -6,9 +6,9 @@
     <!-- SCENAR brand -->
     <color name="scenar_navy">#091627</color>
     <color name="scenar_navy_light">#14273F</color>
-    <color name="scenar_blue">#1976D2</color>
+    <color name="scenar_blue">#1565C0</color>
     <color name="scenar_blue_light">#E8F2FF</color>
-    <color name="scenar_teal">#0E8A7A</color>
+    <color name="scenar_teal">#0B7468</color>
     <color name="scenar_teal_light">#E5F7F4</color>
     <color name="scenar_emergency">#D92D20</color>
     <color name="scenar_emergency_dark">#B42318</color>

@@ -39,6 +39,7 @@
             </FrameLayout>
 
             <TextView
+                android:accessibilityHeading="true"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
@@ -50,14 +51,14 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/home_profile_button"
-                android:layout_width="44dp"
-                android:layout_height="44dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
                 android:clickable="true"
                 android:contentDescription="@string/open_profile"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackgroundBorderless"
                 app:cardBackgroundColor="@color/scenar_blue_light"
-                app:cardCornerRadius="22dp"
+                app:cardCornerRadius="24dp"
                 app:cardElevation="0dp">
 
                 <ImageView
@@ -106,6 +107,7 @@
                 android:padding="20dp">
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/emergency_help_title"
@@ -124,7 +126,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/report_emergency_button"
                     android:layout_width="match_parent"
-                    android:layout_height="62dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="62dp"
                     android:layout_marginTop="18dp"
                     android:text="@string/report_emergency_now"
                     android:textColor="@color/white"
@@ -142,6 +145,7 @@
 
         <!-- Device readiness -->
         <TextView
+            android:accessibilityHeading="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
@@ -257,6 +261,7 @@
 
         <!-- Profile readiness -->
         <TextView
+            android:accessibilityHeading="true"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
@@ -292,6 +297,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:accessibilityHeading="true"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
