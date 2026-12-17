@@ -243,7 +243,7 @@
                     android:layout_height="58dp"
                     android:layout_marginTop="18dp"
                     android:text="@string/start_responder_scan"
-                    android:textColor="@color/white"
+                    android:textColor="@color/scenar_on_fill"
                     android:textAppearance="@style/TextAppearance.SCENAR.Button.Large"
                     app:backgroundTint="@color/scenar_blue"
                     app:cornerRadius="16dp" />

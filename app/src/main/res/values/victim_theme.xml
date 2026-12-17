@@ -10,9 +10,9 @@
         <item name="android:windowActionModeOverlay">true</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar">true</item>
-        <item name="android:statusBarColor">@color/scenar_background</item>
-        <item name="android:navigationBarColor">@color/scenar_background</item>
-        <item name="android:windowBackground">@color/scenar_background</item>
+        <item name="android:statusBarColor">@color/scenar_background_light_fixed</item>
+        <item name="android:navigationBarColor">@color/scenar_background_light_fixed</item>
+        <item name="android:windowBackground">@color/scenar_background_light_fixed</item>
 
     </style>
 
