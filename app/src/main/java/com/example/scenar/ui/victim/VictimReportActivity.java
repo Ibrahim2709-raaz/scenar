@@ -5,16 +5,13 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
-import android.content.pm.PackageManager;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.RippleDrawable;
-import android.location.LocationManager;
 import android.net.Uri;
 import android.os.Bundle;
-import android.os.CancellationSignal;
 import android.os.Handler;
 import android.os.Looper;
 import android.speech.RecognizerIntent;
@@ -33,7 +30,6 @@ import android.widget.ScrollView;
 import android.widget.Spinner;
 import android.widget.TextView;
 
-import androidx.core.location.LocationManagerCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -49,22 +45,19 @@ import com.example.scenar.profile.ProfileStorageException;
 import com.example.scenar.repository.IncidentRepository;
 import com.example.scenar.repository.SimulatedDispatchRepository;
 import com.example.scenar.ui.profile.ProfileActivity;
+import com.example.scenar.ui.victim.VictimReportState.Screen;
 
 import org.json.JSONException;
 
 import java.io.IOException;
 import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.EnumMap;
-import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.function.Consumer;
 import android.widget.ProgressBar;
-
 
 public final class VictimReportActivity extends Activity {
     public static final String EXTRA_DISPATCH_ID = "com.example.scenar.extra.DISPATCH_ID";
@@ -81,8 +74,7 @@ public final class VictimReportActivity extends Activity {
     private static final int EXPORT_REQUEST = 3;
     private static final int PROFILE_REQUEST = 4;
     private static final int DESCRIPTION_LIMIT = 2500;
-    private static final int SUMMARY_LIMIT = 4000;
-    private static final String[] CATEGORIES = {
+        private static final String[] CATEGORIES = {
             "unspecified", "medical", "injury", "fire", "personal-safety", "other"
     };
     private static final String[] CATEGORY_LABELS = {
@@ -90,64 +82,11 @@ public final class VictimReportActivity extends Activity {
             "Fire or smoke", "Personal safety", "Other"
     };
 
-    private enum Screen { HOME, DETAILS, CONTEXT, REVIEW, DISPATCH }
-
-    private enum ExportFormat {
-        PDF("application/pdf", "pdf"), JSON("application/json", "json");
-
-        final String mimeType;
-        final String extension;
-
-        ExportFormat(String mimeType, String extension) {
-            this.mimeType = mimeType;
-            this.extension = extension;
-        }
-    }
-
-    private record Export(ExportFormat format, VictimReportDraft.Report report, IncidentReport reviewed,
-                          List<ReportPdf.Field> fields) {
-        void writeTo(OutputStream output) throws IOException, JSONException {
-            if (format == ExportFormat.PDF) {
-                ReportPdf.write(output, report.generatedAt(), reviewed.getSummary(), fields);
-            } else {
-                String json = report.toJson(reviewed).toString(2) + "\n";
-                output.write(json.getBytes(StandardCharsets.UTF_8));
-            }
-        }
-    }
-
-    private static final class Draft {
-        Screen screen = Screen.HOME;
-        int category;
-        String description = "";
-        String address = "";
-        String allergies = "";
-        String medications = "";
-        String conditions = "";
-        IncidentReview review;
-        EmergencyProfile profile = EmergencyProfile.empty();
-        boolean profileUnavailable;
-        boolean shareLocation;
-        boolean shareMedicalFlags;
-        boolean simulateContactNotification;
-        PracticeDispatch practiceDispatch;
-        String voiceNotice = "";
-        String locationNotice = "";
-        String generationNotice = "";
-        boolean generationCanRetry;
-        String exportNotice = "";
-        VictimReportDraft.Coordinates coordinates;
-        VictimReportDraft.Report report;
-        CompletableFuture<VictimReportDraft.Report> generation;
-        CompletableFuture<Void> export;
-        Export pendingExport;
-    }
-
-    private Draft draft;
+    private VictimReportState draft;
     private final IncidentAiService incidentAiService =
             IncidentAiServiceFactory.createConfiguredService();
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private CancellationSignal locationRequest;
+    private DeviceLocator locator;
     private LinearLayout content;
     private EditText descriptionField;
     private final EnumMap<IncidentReview.Field, EditText> reviewFields =
@@ -169,8 +108,20 @@ public final class VictimReportActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         WindowCompat.enableEdgeToEdge(getWindow());
+        locator = new DeviceLocator(this, handler, new DeviceLocator.Listener() {
+            @Override
+            public void onLocationMessage(String message) {
+                locationMessage(message);
+            }
+
+            @Override
+            public void onCoordinates(VictimReportDraft.Coordinates coordinates) {
+                draft.coordinates = coordinates;
+                locationMessage("Coordinates added.");
+            }
+        });
         Object retained = getLastNonConfigurationInstance();
-        draft = retained instanceof Draft previous ? previous : new Draft();
+        draft = retained instanceof VictimReportState previous ? previous : new VictimReportState();
         render();
         if (draft.generation != null) observeGeneration(draft.generation);
         if (draft.export != null) observeExport(draft.export);
@@ -184,21 +135,21 @@ public final class VictimReportActivity extends Activity {
 
     @Override
     protected void onDestroy() {
-        if (locationRequest != null) {
+        if (locator.isRunning()) {
             cancelLocation();
             draft.locationNotice = "Location request ended. You can try again.";
         }
         super.onDestroy();
     }
 
-    private void go(Screen next) {
+    private void go(VictimReportState.Screen next) {
         View focused = getCurrentFocus();
         if (focused != null) {
             getSystemService(InputMethodManager.class)
                     .hideSoftInputFromWindow(focused.getWindowToken(), 0);
         }
         if (draft.screen == Screen.CONTEXT && next != Screen.CONTEXT) {
-            if (locationRequest != null) draft.locationNotice = "";
+            if (locator.isRunning()) draft.locationNotice = "";
             cancelLocation();
         }
         draft.screen = next;
@@ -210,7 +161,7 @@ public final class VictimReportActivity extends Activity {
         switch (draft.screen) {
             case DISPATCH -> go(Screen.REVIEW);
             case REVIEW -> {
-                if (draft.export == null && draft.pendingExport == null) go(Screen.CONTEXT);
+                if (!draft.exportBusy()) go(Screen.CONTEXT);
             }
             case CONTEXT -> backToDetails();
             case DETAILS -> backToHome();
@@ -372,9 +323,9 @@ public final class VictimReportActivity extends Activity {
         for (IncidentReview.Field detail : IncidentReview.Field.values()) {
             String value = draft.review.get(detail);
             EditText editor = field(facts, detail.label, value, detail.hint, detail.lines,
-                    Math.max(SUMMARY_LIMIT, value.length()), updated -> {
+                    Math.max(VictimReportFormat.SUMMARY_LIMIT, value.length()), updated -> {
                         draft.review.set(detail, updated);
-                        if (draft.export == null && draft.pendingExport == null) showExportStatus("");
+                        if (!draft.exportBusy()) showExportStatus("");
                     });
             reviewFields.put(detail, editor);
         }
@@ -383,15 +334,15 @@ public final class VictimReportActivity extends Activity {
 
         add(content, text("Save a copy or open the responder demo on this device. The app does not dispatch help.",
                 14, MUTED, false), 12);
-        pdfButton = primary("Save report as PDF", () -> exportReport(ExportFormat.PDF));
-        jsonButton = secondary("Save report as JSON", () -> exportReport(ExportFormat.JSON));
+        pdfButton = primary("Save report as PDF", () -> exportReport(ReportExport.Format.PDF));
+        jsonButton = secondary("Save report as JSON", () -> exportReport(ReportExport.Format.JSON));
         add(content, pdfButton, 12);
         add(content, jsonButton, 8);
         updateExportButtons();
         exportStatus = status(content, draft.export != null ? "Saving report…" : draft.exportNotice);
         addDispatchOptions();
         add(content, secondary("Edit incident details", () -> {
-            if (draft.pendingExport == null && draft.export == null) go(Screen.CONTEXT);
+            if (!draft.exportBusy()) go(Screen.CONTEXT);
         }), 8);
         add(content, secondary("Clear report and start over", this::confirmClear), 8);
     }
@@ -518,42 +469,42 @@ public final class VictimReportActivity extends Activity {
         fact(
                 card,
                 "Preferred name",
-                provided(profile.preferredName())
+                VictimReportFormat.provided(profile.preferredName())
         );
         fact(
                 card,
                 "Blood type",
-                provided(profile.bloodType())
+                VictimReportFormat.provided(profile.bloodType())
         );
         fact(
                 card,
                 "Allergies",
-                provided(profile.allergies())
+                VictimReportFormat.provided(profile.allergies())
         );
         fact(
                 card,
                 "Medications",
-                provided(profile.medications())
+                VictimReportFormat.provided(profile.medications())
         );
         fact(
                 card,
                 "Medical conditions",
-                provided(profile.medicalConditions())
+                VictimReportFormat.provided(profile.medicalConditions())
         );
         fact(
                 card,
                 "Accessibility needs",
-                provided(profile.accessibilityNeeds())
+                VictimReportFormat.provided(profile.accessibilityNeeds())
         );
         fact(
                 card,
                 "Emergency contact name",
-                provided(profile.emergencyContactName())
+                VictimReportFormat.provided(profile.emergencyContactName())
         );
         fact(
                 card,
                 "Emergency contact phone",
-                provided(profile.emergencyContactPhone())
+                VictimReportFormat.provided(profile.emergencyContactPhone())
         );
 
         add(
@@ -595,34 +546,8 @@ public final class VictimReportActivity extends Activity {
         return box;
     }
 
-    private List<ReportPdf.Field> reportFields(IncidentReport reviewed) {
-        VictimReportDraft.Input input = draft.report.input();
-        String coordinates = reviewed.getLatitude() == null ? ""
-                : String.format(Locale.ROOT, "%.5f, %.5f", reviewed.getLatitude(), reviewed.getLongitude());
-        return Arrays.asList(
-                new ReportPdf.Field("Incident type", valueOrEmpty(reviewed.getIncidentType())),
-                new ReportPdf.Field("Original description", input.description()),
-                new ReportPdf.Field("People affected", valueOrEmpty(reviewed.getPeopleAffected())),
-                new ReportPdf.Field("Critical conditions", String.join("\n", reviewed.getCriticalConditions())),
-                new ReportPdf.Field("Hazards", String.join("\n", reviewed.getHazards())),
-                new ReportPdf.Field("Address or landmark", valueOrEmpty(reviewed.getLocationDescription())),
-                new ReportPdf.Field("Coordinates", coordinates),
-                new ReportPdf.Field("Medical flags", String.join("\n", reviewed.getMedicalFlags())),
-                new ReportPdf.Field("Missing information", String.join("\n", reviewed.getMissingInformation())),
-                new ReportPdf.Field("Uncertainties", String.join("\n", reviewed.getUncertainties())));
-    }
-
-    private static String valueOrEmpty(Object value) {
-        return value == null ? "" : value.toString();
-    }
-
-    private static String provided(Object value) {
-        String text = valueOrEmpty(value);
-        return text.isBlank() ? "Not provided" : text;
-    }
-
     private void preparePracticeHandoff() {
-        if (draft.pendingExport != null || draft.export != null) return;
+        if (draft.exportBusy()) return;
         IncidentReport reviewed = validatedReport();
         if (reviewed == null) return;
         try {
@@ -647,19 +572,19 @@ public final class VictimReportActivity extends Activity {
         heading(status, "Report ready for local responder demo");
         fact(status, "Dispatch", "Simulated only. No emergency services contacted.");
         IncidentReport shared = draft.practiceDispatch.sharedReport();
-        fact(status, "Incident type", provided(shared.getIncidentType()));
-        fact(status, "Summary", provided(shared.getSummary()));
-        fact(status, "People affected", provided(shared.getPeopleAffected()));
-        fact(status, "Critical conditions", provided(String.join("\n", shared.getCriticalConditions())));
-        fact(status, "Hazards", provided(String.join("\n", shared.getHazards())));
-        fact(status, "Address or landmark", provided(shared.getLocationDescription()));
+        fact(status, "Incident type", VictimReportFormat.provided(shared.getIncidentType()));
+        fact(status, "Summary", VictimReportFormat.provided(shared.getSummary()));
+        fact(status, "People affected", VictimReportFormat.provided(shared.getPeopleAffected()));
+        fact(status, "Critical conditions", VictimReportFormat.provided(String.join("\n", shared.getCriticalConditions())));
+        fact(status, "Hazards", VictimReportFormat.provided(String.join("\n", shared.getHazards())));
+        fact(status, "Address or landmark", VictimReportFormat.provided(shared.getLocationDescription()));
         fact(status, "Coordinates", shared.getLatitude() == null || shared.getLongitude() == null
                 ? "None shared"
-                : String.format(Locale.ROOT, "%.5f, %.5f", shared.getLatitude(), shared.getLongitude()));
+                : VictimReportFormat.coordinates(shared.getLatitude(), shared.getLongitude()));
         fact(status, "Medical flags", shared.getMedicalFlags().isEmpty()
                 ? "None shared" : String.join("\n", shared.getMedicalFlags()));
-        fact(status, "Missing information", provided(String.join("\n", shared.getMissingInformation())));
-        fact(status, "Uncertainties", provided(String.join("\n", shared.getUncertainties())));
+        fact(status, "Missing information", VictimReportFormat.provided(String.join("\n", shared.getMissingInformation())));
+        fact(status, "Uncertainties", VictimReportFormat.provided(String.join("\n", shared.getUncertainties())));
         fact(status, "Emergency contact", draft.practiceDispatch.allowsContactNotification()
                 ? "The responder can simulate a notification. Contact details stay in the saved profile."
                 : "No notification requested.");
@@ -690,72 +615,24 @@ public final class VictimReportActivity extends Activity {
     }
 
     private void requestLocationPermission() {
-        if (hasLocationPermission()) {
-            getLocation();
+        if (DeviceLocator.hasPermission(this)) {
+            locator.start();
         } else {
             requestPermissions(new String[] {Manifest.permission.ACCESS_FINE_LOCATION,
                     Manifest.permission.ACCESS_COARSE_LOCATION}, LOCATION_REQUEST);
         }
     }
 
-    private boolean hasLocationPermission() {
-        return checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
-                || checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
-    }
-
     @Override
     public void onRequestPermissionsResult(int request, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(request, permissions, results);
         if (request != LOCATION_REQUEST || draft.screen != Screen.CONTEXT) return;
-        if (hasLocationPermission()) getLocation();
+        if (DeviceLocator.hasPermission(this)) locator.start();
         else locationMessage("Location permission was denied. Enter an address or landmark instead.");
     }
 
-    private void getLocation() {
-        LocationManager manager = getSystemService(LocationManager.class);
-        if (manager == null || !LocationManagerCompat.isLocationEnabled(manager)) {
-            locationMessage("Device location is off. Turn it on or enter an address or landmark.");
-            return;
-        }
-        boolean precise = checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
-                == PackageManager.PERMISSION_GRANTED;
-        String provider = precise && manager.isProviderEnabled(LocationManager.GPS_PROVIDER)
-                ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
-        if (!manager.isProviderEnabled(provider)) {
-            locationMessage("No location provider is available. Enter an address or landmark.");
-            return;
-        }
-        CancellationSignal signal = new CancellationSignal();
-        locationRequest = signal;
-        locationMessage("Getting device location… You can enter a location manually.");
-        handler.postDelayed(() -> {
-            if (locationRequest != signal) return;
-            cancelLocation();
-            locationMessage("Location timed out. You can retry or enter an address or landmark.");
-        }, 12000);
-
-        try {
-            LocationManagerCompat.getCurrentLocation(manager, provider, signal, handler::post, point -> {
-                if (locationRequest != signal) return;
-                locationRequest = null;
-                if (point == null) {
-                    locationMessage("No location was received. You can retry or enter an address or landmark.");
-                    return;
-                }
-                draft.coordinates = new VictimReportDraft.Coordinates(point.getLatitude(),
-                        point.getLongitude(), point.hasAccuracy() ? point.getAccuracy() : null);
-                locationMessage("Coordinates added.");
-            });
-        } catch (IllegalArgumentException | SecurityException error) {
-            cancelLocation();
-            locationMessage("Device location is unavailable. Enter an address or landmark instead.");
-        }
-    }
-
     private void cancelLocation() {
-        CancellationSignal signal = locationRequest;
-        locationRequest = null;
-        if (signal != null) signal.cancel();
+        locator.cancel();
     }
 
     private void locationMessage(String message) {
@@ -764,16 +641,16 @@ public final class VictimReportActivity extends Activity {
     }
 
     private void updateLocationControls() {
-        locateButton.setEnabled(locationRequest == null);
+        locateButton.setEnabled(!locator.isRunning());
         clearLocationButton.setVisibility(draft.coordinates == null ? View.GONE : View.VISIBLE);
         String message = draft.locationNotice;
-        if (draft.coordinates != null) message += "\n" + format(draft.coordinates);
+        if (draft.coordinates != null) message += "\n" + VictimReportFormat.coordinates(draft.coordinates);
         if (message.trim().isEmpty()) message = "Location is included only if you choose to add it.";
         locationStatus.setText(message.trim());
     }
 
     private void openRouting() {
-        if (draft.pendingExport != null || draft.export != null) return;
+        if (draft.exportBusy()) return;
         try {
             showRouting(draft.review.location());
         } catch (IncidentReview.InvalidField invalid) {
@@ -841,13 +718,6 @@ public final class VictimReportActivity extends Activity {
         }
     }
 
-    private String format(VictimReportDraft.Coordinates point) {
-        String position = String.format(Locale.ROOT, "%.5f, %.5f",
-                point.latitude(), point.longitude());
-        return point.accuracyMeters() == null ? position
-                : position + " · accuracy about " + Math.round(point.accuracyMeters()) + " m";
-    }
-
     private VictimReportDraft.Input input() {
         return new VictimReportDraft.Input(CATEGORIES[draft.category], draft.description.trim(),
                 draft.address.trim(), draft.coordinates,
@@ -880,7 +750,7 @@ public final class VictimReportActivity extends Activity {
             return;
         }
 
-        if (locationRequest != null) {
+        if (locator.isRunning()) {
             cancelLocation();
             locationMessage(
                     "Location request stopped. "
@@ -959,19 +829,12 @@ public final class VictimReportActivity extends Activity {
 
                     draft.generation = null;
 
-                    boolean invalidReport =
-                            report == null
-                                    || report.summary() == null
-                                    || report.summary()
-                                    .trim()
-                                    .isEmpty()
-                                    || report.summary().length()
-                                    > SUMMARY_LIMIT;
+                    boolean invalidReport = !VictimReportFormat.isUsable(report);
 
                     if (error != null || invalidReport) {
                         draft.generationCanRetry = true;
                         draft.generationNotice =
-                                generationFailureMessage(error);
+                                VictimReportFormat.generationFailureMessage(error);
                         setGenerating(false);
                         return;
                     }
@@ -1001,36 +864,13 @@ public final class VictimReportActivity extends Activity {
                             )
                     );
 
-                    draft.shareLocation = false;
-                    draft.shareMedicalFlags = false;
-                    draft.simulateContactNotification = false;
+                    draft.clearConsent();
 
                     go(Screen.REVIEW);
                 })
         );
     }
 
-    private String generationFailureMessage(
-            Throwable error
-    ) {
-        Throwable cause = error;
-
-        while (cause instanceof CompletionException
-                && cause.getCause() != null) {
-            cause = cause.getCause();
-        }
-
-        if (cause instanceof IllegalArgumentException
-                && cause.getMessage() != null
-                && !cause.getMessage().isBlank()) {
-            return cause.getMessage()
-                    + " Your entered details are still available.";
-        }
-
-        return "The report could not be generated. "
-                + "Your entered details are still available. "
-                + "Please try again.";
-    }
     private IncidentReport validatedReport() {
         try {
             return draft.review.toReport();
@@ -1046,15 +886,15 @@ public final class VictimReportActivity extends Activity {
         editor.setError(invalid.getMessage());
     }
 
-    private void exportReport(ExportFormat format) {
+    private void exportReport(ReportExport.Format format) {
         IncidentReport reviewed = validatedReport();
         if (reviewed == null) return;
         try {
-            draft.pendingExport = new Export(format, draft.report, reviewed, reportFields(reviewed));
+            draft.pendingExport = ReportExport.of(format, draft.report, reviewed);
             showExportStatus("");
             startActivityForResult(new Intent(Intent.ACTION_CREATE_DOCUMENT)
                     .addCategory(Intent.CATEGORY_OPENABLE).setType(format.mimeType)
-                    .putExtra(Intent.EXTRA_TITLE, "incident-practice-report." + format.extension),
+                    .putExtra(Intent.EXTRA_TITLE, format.fileName()),
                     EXPORT_REQUEST);
         } catch (ActivityNotFoundException | SecurityException error) {
             draft.pendingExport = null;
@@ -1070,12 +910,12 @@ public final class VictimReportActivity extends Activity {
     }
 
     private void updateExportButtons() {
-        boolean available = draft.pendingExport == null && draft.export == null;
+        boolean available = !draft.exportBusy();
         pdfButton.setEnabled(available);
         jsonButton.setEnabled(available);
     }
 
-    private void saveTo(Uri uri, Export export) {
+    private void saveTo(Uri uri, ReportExport export) {
         var resolver = getApplicationContext().getContentResolver();
         draft.export = CompletableFuture.runAsync(() -> {
             try (OutputStream stream = resolver.openOutputStream(uri, "w")) {
@@ -1120,7 +960,7 @@ public final class VictimReportActivity extends Activity {
         } else if (request == PROFILE_REQUEST && draft.screen == Screen.REVIEW) {
             render();
         } else if (request == EXPORT_REQUEST && draft.pendingExport != null) {
-            Export export = draft.pendingExport;
+            ReportExport export = draft.pendingExport;
             draft.pendingExport = null;
             Uri uri = data == null ? null : data.getData();
             if (result == RESULT_OK && uri != null) saveTo(uri, export);
@@ -1129,12 +969,12 @@ public final class VictimReportActivity extends Activity {
     }
 
     private void confirmClear() {
-        if (draft.pendingExport != null || draft.export != null) return;
+        if (draft.exportBusy()) return;
         new AlertDialog.Builder(this).setTitle("Clear this practice report?")
                 .setMessage("All details in this draft will be cleared.")
                 .setNegativeButton("Keep report", null)
                 .setPositiveButton("Clear report", (dialog, button) -> {
-                    draft = new Draft();
+                    draft = new VictimReportState();
                     go(Screen.HOME);
                 }).show();
     }
