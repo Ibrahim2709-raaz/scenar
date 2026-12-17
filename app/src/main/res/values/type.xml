@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    SCENAR type scale.
+    Use these text appearances instead of setting textSize / textStyle directly.
+    They hold size, weight and line height only; colour stays on the view, so an
+    explicit android:textColor (or setTextColor in code) is never overridden.
+    Minimum size is 12sp, and body copy is never below 13sp.
+-->
+<resources>
+
+    <style name="TextAppearance.SCENAR" parent="">
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textStyle">normal</item>
+    </style>
+
+    <!-- Display and titles -->
+    <style name="TextAppearance.SCENAR.Headline" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">28sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">36sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.TitleLarge" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">28sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.TitleMedium" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">24sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.TitleSmall" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">22sp</item>
+    </style>
+
+    <!-- Body -->
+    <style name="TextAppearance.SCENAR.BodyLarge" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">16sp</item>
+        <item name="lineHeight">24sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.BodyMedium" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">14sp</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.BodySmall" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">13sp</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.Caption" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">12sp</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+
+    <!-- Labels, badges and section headers -->
+    <style name="TextAppearance.SCENAR.LabelLarge" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">20sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.LabelMedium" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">16sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.Overline" parent="TextAppearance.SCENAR.LabelMedium">
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+
+    <!-- Buttons -->
+    <style name="TextAppearance.SCENAR.Button" parent="TextAppearance.SCENAR.LabelLarge" />
+
+    <style name="TextAppearance.SCENAR.Button.Large" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">24sp</item>
+    </style>
+
+    <style name="TextAppearance.SCENAR.Button.Small" parent="TextAppearance.SCENAR">
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+
+</resources>

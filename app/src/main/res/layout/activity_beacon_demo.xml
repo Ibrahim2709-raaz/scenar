@@ -20,15 +20,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@color/scenar_teal_light"
-            android:letterSpacing="0.08"
             android:paddingStart="12dp"
             android:paddingTop="7dp"
             android:paddingEnd="12dp"
             android:paddingBottom="7dp"
             android:text="@string/beacon_eyebrow"
             android:textColor="@color/scenar_teal"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Overline" />
 
         <TextView
             android:layout_width="match_parent"
@@ -36,8 +34,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/offline_beacon_title"
             android:textColor="@color/scenar_text_primary"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Headline" />
 
         <TextView
             android:layout_width="match_parent"
@@ -46,7 +43,7 @@
             android:lineSpacingExtra="3dp"
             android:text="@string/offline_beacon_description"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="16sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -70,8 +67,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/simulation_badge"
                     android:textColor="@color/scenar_emergency_dark"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
                     android:layout_width="0dp"
@@ -80,7 +76,7 @@
                     android:layout_weight="1"
                     android:text="@string/beacon_simulation_warning"
                     android:textColor="@color/scenar_emergency_dark"
-                    android:textSize="12sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
             </LinearLayout>
 
@@ -112,8 +108,7 @@
                     android:paddingBottom="5dp"
                     android:text="@string/victim_mode_badge"
                     android:textColor="@color/scenar_emergency_dark"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -121,8 +116,7 @@
                     android:layout_marginTop="14dp"
                     android:text="@string/victim_beacon_section"
                     android:textColor="@color/scenar_text_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -131,7 +125,7 @@
                     android:lineSpacingExtra="2dp"
                     android:text="@string/victim_beacon_description"
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/start_beacon_button"
@@ -140,8 +134,7 @@
                     android:layout_marginTop="18dp"
                     android:text="@string/start_emergency_beacon"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button.Large"
                     app:backgroundTint="@color/scenar_emergency"
                     app:cornerRadius="16dp" />
 
@@ -153,7 +146,7 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/stop_emergency_beacon"
                     android:textColor="@color/scenar_emergency"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button"
                     app:cornerRadius="16dp"
                     app:strokeColor="@color/scenar_emergency" />
 
@@ -171,8 +164,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/beacon_stopped"
                         android:textColor="@color/scenar_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall"
                         android:accessibilityLiveRegion="polite"/>
 
                     <TextView
@@ -184,7 +176,7 @@
                         android:text="@string/beacon_without_location"
                         android:textColor="@color/scenar_text_secondary"
                         android:textIsSelectable="true"
-                        android:textSize="13sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 </LinearLayout>
 
@@ -194,8 +186,7 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/beacon_privacy_note"
                     android:textColor="@color/scenar_success"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
             </LinearLayout>
 
@@ -227,8 +218,7 @@
                     android:paddingBottom="5dp"
                     android:text="@string/responder_mode_badge"
                     android:textColor="@color/scenar_blue"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -236,8 +226,7 @@
                     android:layout_marginTop="14dp"
                     android:text="@string/responder_scanner_section"
                     android:textColor="@color/scenar_text_primary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -246,7 +235,7 @@
                     android:lineSpacingExtra="2dp"
                     android:text="@string/responder_scanner_description"
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/start_scan_button"
@@ -255,8 +244,7 @@
                     android:layout_marginTop="18dp"
                     android:text="@string/start_responder_scan"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button.Large"
                     app:backgroundTint="@color/scenar_blue"
                     app:cornerRadius="16dp" />
 
@@ -268,7 +256,7 @@
                     android:layout_marginTop="8dp"
                     android:text="@string/stop_responder_scan"
                     android:textColor="@color/scenar_blue"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button"
                     app:cornerRadius="16dp"
                     app:strokeColor="@color/scenar_blue" />
 
@@ -286,8 +274,7 @@
                         android:layout_height="wrap_content"
                         android:text="@string/scan_stopped"
                         android:textColor="@color/scenar_text_primary"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
+                        android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall"
                         android:accessibilityLiveRegion="polite"/>
 
                     <TextView
@@ -299,7 +286,7 @@
                         android:text="@string/no_beacon_received"
                         android:textColor="@color/scenar_text_secondary"
                         android:textIsSelectable="true"
-                        android:textSize="13sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 </LinearLayout>
 
@@ -314,7 +301,7 @@
             android:gravity="center"
             android:text="@string/beacon_device_note"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="12sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
     </LinearLayout>
 

@@ -19,6 +19,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.scenar.MainActivity;
@@ -114,22 +115,20 @@ public class ResponderFragment extends Fragment {
 
             TextView idText = new TextView(requireContext());
             idText.setText(incident.getDisplayId() + (incident.isDemo() ? " (demo)" : ""));
-            idText.setTextSize(12f);
-            idText.setTypeface(idText.getTypeface(), Typeface.BOLD);
+            TextViewCompat.setTextAppearance(idText, R.style.TextAppearance_SCENAR_LabelMedium);
             idText.setTextColor(isSelected ? 0xFF38BDF8 : 0xFF64748B);
             content.addView(idText);
 
             TextView typeText = new TextView(requireContext());
             String type = incident.getReport().getIncidentType();
             typeText.setText(isBlank(type) ? "Incident type unknown" : type);
-            typeText.setTextSize(13f);
-            typeText.setTypeface(typeText.getTypeface(), Typeface.BOLD);
+            TextViewCompat.setTextAppearance(typeText, R.style.TextAppearance_SCENAR_LabelLarge);
             typeText.setTextColor(isSelected ? Color.WHITE : 0xFF0F172A);
             content.addView(typeText);
 
             TextView statusText = new TextView(requireContext());
             statusText.setText(ResponderCopy.statusLabel(incident.getStatus()));
-            statusText.setTextSize(11f);
+            TextViewCompat.setTextAppearance(statusText, R.style.TextAppearance_SCENAR_Caption);
             statusText.setTextColor(DispatchStatusStyle.color(incident.getStatus()));
             content.addView(statusText);
 
@@ -281,7 +280,7 @@ public class ResponderFragment extends Fragment {
 
             TextView stepView = new TextView(requireContext());
             stepView.setText(ResponderCopy.statusLabel(step));
-            stepView.setTextSize(11f);
+            TextViewCompat.setTextAppearance(stepView, R.style.TextAppearance_SCENAR_Caption);
             stepView.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
@@ -334,14 +333,13 @@ public class ResponderFragment extends Fragment {
 
             TextView header = new TextView(requireContext());
             header.setText(String.format(Locale.ROOT, "[%s] %s", entry.getTimestamp(), entry.getTitle()));
-            header.setTextSize(12f);
-            header.setTypeface(header.getTypeface(), Typeface.BOLD);
+            TextViewCompat.setTextAppearance(header, R.style.TextAppearance_SCENAR_LabelMedium);
             header.setTextColor(0xFF0F172A);
             row.addView(header);
 
             TextView detail = new TextView(requireContext());
             detail.setText(entry.getDetail());
-            detail.setTextSize(12f);
+            TextViewCompat.setTextAppearance(detail, R.style.TextAppearance_SCENAR_BodySmall);
             detail.setTextColor(0xFF475569);
             row.addView(detail);
 
@@ -384,7 +382,7 @@ public class ResponderFragment extends Fragment {
         for (String log : activeIncident.getNotificationLog()) {
             TextView t = new TextView(requireContext());
             t.setText(log);
-            t.setTextSize(11f);
+            TextViewCompat.setTextAppearance(t, R.style.TextAppearance_SCENAR_Caption);
             t.setTextColor(0xFF475569);
             t.setPadding(0, dpToPx(2), 0, dpToPx(2));
             logContainer.addView(t);
@@ -427,8 +425,7 @@ public class ResponderFragment extends Fragment {
 
             TextView name = new TextView(requireContext());
             name.setText((isSelected ? "◉ " : "○ ") + facility.name());
-            name.setTextSize(13f);
-            name.setTypeface(name.getTypeface(), Typeface.BOLD);
+            TextViewCompat.setTextAppearance(name, R.style.TextAppearance_SCENAR_LabelLarge);
             name.setTextColor(isSelected ? 0xFF166534 : 0xFF0F172A);
             content.addView(name);
 
@@ -438,7 +435,7 @@ public class ResponderFragment extends Fragment {
                     + "\n" + location.facilityEtaText(facility)
                     + "\n" + ResponderCopy.FACILITY_SOURCE_PREFIX + facility.source()
                     + " (reviewed " + facility.lastReviewed() + ")");
-            info.setTextSize(12f);
+            TextViewCompat.setTextAppearance(info, R.style.TextAppearance_SCENAR_BodySmall);
             info.setTextColor(isSelected ? 0xFF15803D : 0xFF475569);
             info.setPadding(0, dpToPx(2), 0, 0);
             content.addView(info);
@@ -632,14 +629,13 @@ public class ResponderFragment extends Fragment {
         TextView label = new TextView(requireContext());
         label.setText(title);
         label.setTextColor(primaryColor);
-        label.setTextSize(12f);
-        label.setTypeface(label.getTypeface(), Typeface.BOLD);
+        TextViewCompat.setTextAppearance(label, R.style.TextAppearance_SCENAR_LabelMedium);
         inner.addView(label);
 
         TextView body = new TextView(requireContext());
         body.setText(content);
         body.setTextColor(0xFF1E293B);
-        body.setTextSize(13f);
+        TextViewCompat.setTextAppearance(body, R.style.TextAppearance_SCENAR_BodyMedium);
         body.setPadding(0, dpToPx(4), 0, 0);
         inner.addView(body);
 

@@ -46,8 +46,7 @@
                 android:letterSpacing="0.04"
                 android:text="@string/app_name"
                 android:textColor="@color/scenar_text_primary"
-                android:textSize="19sp"
-                android:textStyle="bold" />
+                android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/home_profile_button"
@@ -79,8 +78,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="28dp"
             android:textColor="@color/scenar_text_primary"
-            android:textSize="30sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Headline" />
 
         <TextView
             android:layout_width="match_parent"
@@ -88,7 +86,7 @@
             android:layout_marginTop="5dp"
             android:text="@string/home_safety_question"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="16sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge" />
 
         <!-- Primary emergency action -->
         <com.google.android.material.card.MaterialCardView
@@ -112,8 +110,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/emergency_help_title"
                     android:textColor="@color/scenar_text_primary"
-                    android:textSize="21sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge" />
 
                 <TextView
                     android:layout_width="match_parent"
@@ -122,7 +119,7 @@
                     android:lineSpacingExtra="2dp"
                     android:text="@string/emergency_help_description"
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/report_emergency_button"
@@ -131,8 +128,7 @@
                     android:layout_marginTop="18dp"
                     android:text="@string/report_emergency_now"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button.Large"
                     app:backgroundTint="@color/scenar_emergency"
                     app:cornerRadius="17dp"
                     app:icon="@drawable/ic_emergency"
@@ -149,11 +145,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
-            android:letterSpacing="0.07"
             android:text="@string/device_readiness_title"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Overline" />
 
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
@@ -196,8 +190,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/network_label"
                             android:textColor="@color/scenar_text_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall" />
 
                         <TextView
                             android:id="@+id/home_network_status"
@@ -206,7 +199,7 @@
                             android:layout_marginTop="2dp"
                             android:accessibilityLiveRegion="polite"
                             android:textColor="@color/scenar_text_secondary"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                     </LinearLayout>
 
@@ -243,8 +236,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/location_label"
                             android:textColor="@color/scenar_text_primary"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall" />
 
                         <TextView
                             android:id="@+id/home_location_status"
@@ -253,7 +245,7 @@
                             android:layout_marginTop="2dp"
                             android:accessibilityLiveRegion="polite"
                             android:textColor="@color/scenar_text_secondary"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                     </LinearLayout>
 
@@ -268,11 +260,9 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="26dp"
-            android:letterSpacing="0.07"
             android:text="@string/profile_readiness_title"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Overline" />
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/open_profile_button"
@@ -307,16 +297,14 @@
                         android:layout_weight="1"
                         android:text="@string/emergency_profile_title"
                         android:textColor="@color/scenar_text_primary"
-                        android:textSize="17sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
                     <TextView
                         android:id="@+id/home_profile_action"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:textColor="@color/scenar_blue"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                 </LinearLayout>
 
@@ -326,7 +314,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="13sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
                     android:id="@+id/home_profile_progress"
@@ -351,7 +339,7 @@
             android:accessibilityLiveRegion="polite"
             android:gravity="center"
             android:textColor="@color/scenar_emergency"
-            android:textSize="12sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
         <TextView
             android:layout_width="match_parent"
@@ -360,7 +348,7 @@
             android:gravity="center"
             android:text="@string/home_privacy_note"
             android:textColor="@color/scenar_text_secondary"
-            android:textSize="11sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
     </LinearLayout>
 

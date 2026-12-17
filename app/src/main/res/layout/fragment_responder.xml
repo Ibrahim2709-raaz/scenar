@@ -37,8 +37,7 @@
                     android:gravity="center"
                     android:text="@string/simulated_dispatch_banner"
                     android:textColor="@color/scenar_emergency_dark"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -62,8 +61,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/responder_title"
                     android:textColor="@color/white"
-                    android:textSize="24sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -71,7 +69,7 @@
                     android:layout_marginTop="2dp"
                     android:text="@string/responder_subtitle"
                     android:textColor="#C7D6E8"
-                    android:textSize="13sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -87,8 +85,7 @@
                         android:layout_weight="1"
                         android:text="@string/responder_demo_unit"
                         android:textColor="#76B7FF"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_load_sample_json"
@@ -98,7 +95,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="0dp"
                         android:text="@string/load_sample_json"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -112,8 +109,7 @@
             android:layout_marginBottom="8dp"
             android:text="@string/incident_queue_title"
             android:textColor="@color/responder_text_secondary"
-            android:textSize="13sp"
-            android:textStyle="bold" />
+            android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
         <HorizontalScrollView
             android:layout_width="match_parent"
@@ -157,8 +153,7 @@
                         android:layout_weight="1"
                         android:text="INC-2026-8842"
                         android:textColor="@color/responder_text_secondary"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                     <TextView
                         android:id="@+id/responder_priority_badge"
@@ -169,8 +164,7 @@
                         android:paddingVertical="4dp"
                         android:text="CRITICAL PRIORITY"
                         android:textColor="@color/responder_critical"
-                        android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
                 </LinearLayout>
 
                 <TextView
@@ -180,8 +174,7 @@
                     android:layout_marginTop="6dp"
                     android:text="Structural emergency"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge" />
 
                 <TextView
                     android:id="@+id/responder_summary"
@@ -191,7 +184,7 @@
                     android:lineSpacingExtra="2dp"
                     android:text="Ceiling collapsed in Building B, room 204."
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <View
                     android:layout_width="match_parent"
@@ -216,8 +209,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/people_affected"
                             android:textColor="@color/responder_text_secondary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                         <TextView
                             android:id="@+id/responder_people"
@@ -226,8 +218,7 @@
                             android:layout_marginTop="2dp"
                             android:text="2 people"
                             android:textColor="@color/responder_text_primary"
-                            android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall" />
                     </LinearLayout>
 
                     <LinearLayout
@@ -241,8 +232,7 @@
                             android:layout_height="wrap_content"
                             android:text="Received Time"
                             android:textColor="@color/responder_text_secondary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                         <TextView
                             android:id="@+id/responder_time"
@@ -251,7 +241,7 @@
                             android:layout_marginTop="2dp"
                             android:text="16:42"
                             android:textColor="@color/responder_text_primary"
-                            android:textSize="15sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge" />
                     </LinearLayout>
                 </LinearLayout>
 
@@ -261,8 +251,7 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/location"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
                     android:id="@+id/responder_location"
@@ -271,7 +260,7 @@
                     android:layout_marginTop="2dp"
                     android:text="Building B, Room 204"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <!-- Dynamic structured conditions & hazards -->
                 <LinearLayout
@@ -312,8 +301,7 @@
                         android:layout_weight="1"
                         android:text="@string/dispatch_controls_title"
                         android:textColor="@color/responder_text_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
                     <TextView
                         android:id="@+id/responder_status_pill"
@@ -322,8 +310,7 @@
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
                         android:text="@string/status_submitted_placeholder"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
                 </LinearLayout>
 
                 <!-- Status Stepper Bar -->
@@ -349,7 +336,7 @@
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_review"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_status_dispatch"
@@ -359,7 +346,7 @@
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_dispatch"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_status_close"
@@ -368,7 +355,7 @@
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_close"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
 
                 <!-- Advance Next Button -->
@@ -378,7 +365,7 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="8dp"
                     android:text="@string/advance_status"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button" />
 
                 <!-- Note Input -->
                 <LinearLayout
@@ -398,7 +385,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:maxLines="2"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
                     </com.google.android.material.textfield.TextInputLayout>
 
                     <com.google.android.material.button.MaterialButton
@@ -408,7 +395,7 @@
                         android:layout_height="54dp"
                         android:layout_marginStart="8dp"
                         android:text="@string/add_note"
-                        android:textSize="13sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
 
                 <TextView
@@ -417,8 +404,7 @@
                     android:layout_marginTop="14dp"
                     android:text="@string/status_timeline_label"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <LinearLayout
                     android:id="@+id/timeline_container"
@@ -452,8 +438,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/map_title"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
                 <TextView
                     android:id="@+id/map_coordinates_text"
@@ -462,7 +447,7 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/location_unavailable"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="12sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 <!-- Missing-Coordinate Fallback View (V4 Requirement) -->
                 <com.google.android.material.card.MaterialCardView
@@ -487,8 +472,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/location_unavailable"
                             android:textColor="#B45309"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                         <TextView
                             android:id="@+id/missing_coordinates_desc"
@@ -497,7 +481,7 @@
                             android:layout_marginTop="4dp"
                             android:text="@string/location_unavailable_detail"
                             android:textColor="#78350F"
-                            android:textSize="12sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -521,7 +505,7 @@
                         android:layout_height="48dp"
                         android:layout_weight="1"
                         android:text="@string/open_navigation"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_copy_coordinates"
@@ -530,7 +514,7 @@
                         android:layout_height="48dp"
                         android:layout_marginStart="8dp"
                         android:text="@string/copy_coordinates"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -558,8 +542,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/facility_routing_title"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -567,7 +550,7 @@
                     android:layout_marginTop="2dp"
                     android:text="@string/facility_disclaimer"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
                 <!-- Active Destination Selection Status -->
                 <com.google.android.material.card.MaterialCardView
@@ -591,8 +574,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/no_facility_selected"
                             android:textColor="#166534"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_route_to_selected_facility"
@@ -600,7 +582,7 @@
                             android:layout_height="44dp"
                             android:layout_marginTop="8dp"
                             android:text="@string/open_facility_directions"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -610,8 +592,7 @@
                     android:layout_marginTop="12dp"
                     android:text="@string/select_facility_hint"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <LinearLayout
                     android:id="@+id/routing_facilities_container"
@@ -645,8 +626,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/contact_notification_title"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleMedium" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -654,7 +634,7 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/contact_notification_desc"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
                 <!-- Alert Preview Box -->
                 <com.google.android.material.card.MaterialCardView
@@ -677,8 +657,7 @@
                             android:layout_height="wrap_content"
                             android:text="@string/demo_recipients"
                             android:textColor="@color/scenar_text_secondary"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                         <TextView
                             android:id="@+id/notification_preview_text"
@@ -687,7 +666,7 @@
                             android:layout_marginTop="6dp"
                             android:text=""
                             android:textColor="#475569"
-                            android:textSize="13sp" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -698,7 +677,7 @@
                     android:layout_height="48dp"
                     android:layout_marginTop="12dp"
                     android:text="@string/simulate_notification_button"
-                    android:textSize="14sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Button" />
 
                 <TextView
                     android:id="@+id/notification_status_badge"
@@ -706,8 +685,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
                     android:textColor="@color/responder_success"
-                    android:textSize="12sp"
-                    android:textStyle="bold"
+                    android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium"
                     android:visibility="gone" />
 
                 <LinearLayout
@@ -742,8 +720,7 @@
                     android:layout_height="wrap_content"
                     android:text="@string/ble_preview_title"
                     android:textColor="@color/responder_text_primary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -751,7 +728,7 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/ble_preview_note"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
                 <TextView
                     android:id="@+id/ble_location_note"
@@ -759,7 +736,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="#B45309"
-                    android:textSize="11sp"
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption"
                     android:visibility="gone" />
 
                 <TextView
@@ -772,7 +749,7 @@
                     android:padding="12dp"
                     android:textColor="@color/scenar_text_secondary"
                     android:textIsSelectable="true"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
                 <TextView
                     android:id="@+id/ble_preview_size"
@@ -780,7 +757,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:textColor="@color/responder_text_secondary"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -814,8 +791,7 @@
                         android:layout_weight="1"
                         android:text="@string/json_view_title"
                         android:textColor="@color/responder_text_primary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.TitleSmall" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_copy_json"
@@ -823,7 +799,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="36dp"
                         android:text="@string/copy_json"
-                        android:textSize="12sp" />
+                        android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
 
                 <TextView
@@ -835,7 +811,7 @@
                     android:fontFamily="monospace"
                     android:padding="12dp"
                     android:textColor="@color/scenar_text_secondary"
-                    android:textSize="11sp" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.Caption" />
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -848,7 +824,7 @@
             android:layout_marginTop="24dp"
             android:layout_marginBottom="20dp"
             android:text="@string/start_new_report"
-            android:textSize="16sp" />
+            android:textAppearance="@style/TextAppearance.SCENAR.Button.Large" />
 
     </LinearLayout>
 </ScrollView>
