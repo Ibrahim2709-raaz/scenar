@@ -292,7 +292,7 @@ public class ResponderFragment extends Fragment {
 
             if (i == currentIndex) {
                 stepView.setBackgroundColor(color(DispatchStatusStyle.colorRes(step)));
-                stepView.setTextColor(Color.WHITE);
+                stepView.setTextColor(color(R.color.scenar_on_fill));
                 stepView.setTypeface(stepView.getTypeface(), Typeface.BOLD);
             } else if (i < currentIndex) {
                 stepView.setBackgroundColor(color(R.color.scenar_divider));
