@@ -38,6 +38,34 @@ final class VictimReportState {
         return pendingExport != null || export != null;
     }
 
+    /** Replace every field with the values from another state (used to clear the report). */
+    void copyFrom(VictimReportState other) {
+        screen = other.screen;
+        category = other.category;
+        description = other.description;
+        address = other.address;
+        allergies = other.allergies;
+        medications = other.medications;
+        conditions = other.conditions;
+        review = other.review;
+        profile = other.profile;
+        profileUnavailable = other.profileUnavailable;
+        shareLocation = other.shareLocation;
+        shareMedicalFlags = other.shareMedicalFlags;
+        simulateContactNotification = other.simulateContactNotification;
+        practiceDispatch = other.practiceDispatch;
+        voiceNotice = other.voiceNotice;
+        locationNotice = other.locationNotice;
+        generationNotice = other.generationNotice;
+        generationCanRetry = other.generationCanRetry;
+        exportNotice = other.exportNotice;
+        coordinates = other.coordinates;
+        report = other.report;
+        generation = other.generation;
+        export = other.export;
+        pendingExport = other.pendingExport;
+    }
+
     /** Consent is reset whenever the reviewed content or the saved profile changes. */
     void clearConsent() {
         shareLocation = false;

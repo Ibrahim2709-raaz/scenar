@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SCENAR.Text.StepLabel"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_step_details" />
+
+    <TextView
+        style="@style/SCENAR.Text.ScreenTitle"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_details_title" />
+
+    <TextView
+        android:id="@+id/victim_category_label"
+        style="@style/SCENAR.Text.FieldLabel"
+        android:layout_marginTop="20dp"
+        android:labelFor="@id/victim_category_input"
+        android:text="@string/victim_incident_type" />
+
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/victim_category_layout"
+        style="@style/Widget.SCENAR.TextInput.Dropdown"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp">
+
+        <com.google.android.material.textfield.MaterialAutoCompleteTextView
+            android:id="@+id/victim_category_input"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:inputType="none"
+            android:minHeight="56dp"
+            android:saveEnabled="false"
+            android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+            android:textColor="@color/scenar_text_primary" />
+
+    </com.google.android.material.textfield.TextInputLayout>
+
+    <LinearLayout
+        android:id="@+id/victim_description_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_speak_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_speak_description"
+        app:icon="@drawable/ic_mic"
+        app:iconGravity="textStart" />
+
+    <TextView
+        android:id="@+id/victim_voice_status"
+        style="@style/SCENAR.Text.Status"
+        android:layout_marginTop="8dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_continue_button"
+        style="@style/Widget.SCENAR.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="@string/victim_continue" />
+
+</LinearLayout>

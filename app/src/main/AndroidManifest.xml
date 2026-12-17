@@ -45,7 +45,6 @@
             android:name=".ui.victim.VictimReportActivity"
             android:enableOnBackInvokedCallback="false"
             android:exported="false"
-            android:theme="@style/Theme.SCENAR.Victim"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
