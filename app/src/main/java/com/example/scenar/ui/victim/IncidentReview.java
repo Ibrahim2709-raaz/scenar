@@ -1,5 +1,8 @@
 package com.example.scenar.ui.victim;
 
+import androidx.annotation.StringRes;
+
+import com.example.scenar.R;
 import com.example.scenar.model.IncidentReport;
 
 import java.util.ArrayList;
@@ -10,23 +13,25 @@ final class IncidentReview {
     record Location(String address, Double latitude, Double longitude) {}
 
     enum Field {
-        SUMMARY("Report summary", "Enter a summary", 4),
-        TYPE("Incident type", "Leave blank if unknown", 1),
-        PEOPLE("People affected", "Number of people, or blank", 1),
-        CONDITIONS("Critical conditions", "One condition per line", 2),
-        HAZARDS("Hazards", "One hazard per line", 2),
-        LOCATION("Address or landmark", "Leave blank if location is unknown", 1),
-        LATITUDE("Latitude", "Decimal latitude, or blank", 1),
-        LONGITUDE("Longitude", "Decimal longitude, or blank", 1),
-        MEDICAL("Medical flags", "One medical flag per line", 2),
-        MISSING("Missing information", "One missing detail per line", 2),
-        UNCERTAINTIES("Uncertainties", "One uncertainty per line", 2);
+        SUMMARY(R.string.victim_field_summary, R.string.victim_field_summary_hint, 4),
+        TYPE(R.string.victim_field_type, R.string.victim_field_type_hint, 1),
+        PEOPLE(R.string.victim_field_people, R.string.victim_field_people_hint, 1),
+        CONDITIONS(R.string.victim_field_conditions, R.string.victim_field_conditions_hint, 2),
+        HAZARDS(R.string.victim_field_hazards, R.string.victim_field_hazards_hint, 2),
+        LOCATION(R.string.victim_field_location, R.string.victim_field_location_hint, 1),
+        LATITUDE(R.string.victim_field_latitude, R.string.victim_field_latitude_hint, 1),
+        LONGITUDE(R.string.victim_field_longitude, R.string.victim_field_longitude_hint, 1),
+        MEDICAL(R.string.victim_field_medical, R.string.victim_field_medical_hint, 2),
+        MISSING(R.string.victim_field_missing, R.string.victim_field_missing_hint, 2),
+        UNCERTAINTIES(R.string.victim_field_uncertainties, R.string.victim_field_uncertainties_hint, 2);
 
-        final String label;
-        final String hint;
+        @StringRes
+        final int label;
+        @StringRes
+        final int hint;
         final int lines;
 
-        Field(String label, String hint, int lines) {
+        Field(@StringRes int label, @StringRes int hint, int lines) {
             this.label = label;
             this.hint = hint;
             this.lines = lines;
