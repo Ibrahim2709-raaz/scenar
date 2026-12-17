@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SCENAR.Text.StepLabel"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_step_review" />
+
+    <TextView
+        style="@style/SCENAR.Text.ScreenTitle"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_review_title" />
+
+    <!-- Where the draft came from: AI service or on-device fallback. -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/victim_source_card"
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+
+        <LinearLayout style="@style/SCENAR.CardContent">
+
+            <TextView
+                android:id="@+id/victim_source_title"
+                style="@style/SCENAR.Text.CardTitle" />
+
+            <TextView
+                android:id="@+id/victim_source_message"
+                style="@style/SCENAR.Text.Body"
+                android:layout_marginTop="6dp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp">
+
+        <LinearLayout
+            android:id="@+id/victim_review_fields"
+            style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_reported_details" />
+
+            <TextView
+                style="@style/SCENAR.Text.Body"
+                android:layout_marginTop="6dp"
+                android:text="@string/victim_review_instructions" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_routing_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_maps_and_hospitals"
+        app:icon="@drawable/ic_location_pin"
+        app:iconGravity="textStart"
+        app:iconTint="@null" />
+
+    <TextView
+        style="@style/SCENAR.Text.CardTitle"
+        android:layout_marginTop="24dp"
+        android:text="@string/victim_save_title" />
+
+    <TextView
+        style="@style/SCENAR.Text.Body"
+        android:layout_marginTop="4dp"
+        android:text="@string/victim_save_body" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_pdf_button"
+        style="@style/Widget.SCENAR.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_save_pdf" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_json_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_save_json" />
+
+    <TextView
+        android:id="@+id/victim_export_status"
+        style="@style/SCENAR.Text.Status"
+        android:layout_marginTop="8dp" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+
+        <LinearLayout style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_profile_title" />
+
+            <TextView
+                android:id="@+id/victim_profile_status"
+                style="@style/SCENAR.Text.Status"
+                android:layout_marginTop="6dp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/victim_profile_facts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/victim_edit_profile_button"
+                style="@style/Widget.SCENAR.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/victim_edit_profile" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
+
+        <LinearLayout style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_handoff_title" />
+
+            <TextView
+                style="@style/SCENAR.Text.Body"
+                android:layout_marginTop="6dp"
+                android:text="@string/victim_handoff_body" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/victim_share_location"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp"
+                android:saveEnabled="false"
+                android:text="@string/victim_share_location"
+                android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+                android:textColor="@color/scenar_text_primary" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/victim_share_medical"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:saveEnabled="false"
+                android:text="@string/victim_share_medical"
+                android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+                android:textColor="@color/scenar_text_primary" />
+
+            <com.google.android.material.checkbox.MaterialCheckBox
+                android:id="@+id/victim_notify_contact"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:saveEnabled="false"
+                android:text="@string/victim_notify_contact"
+                android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+                android:textColor="@color/scenar_text_primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/victim_handoff_button"
+                style="@style/Widget.SCENAR.Button"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/victim_prepare_handoff" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_edit_details_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/victim_edit_details" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_clear_button"
+        style="@style/Widget.SCENAR.Button.Text"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="@string/victim_clear_report"
+        android:textColor="@color/scenar_critical" />
+
+</LinearLayout>

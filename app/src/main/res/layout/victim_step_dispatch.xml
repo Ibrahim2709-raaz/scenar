@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SCENAR.Text.ScreenTitle"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_dispatch_title" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="@color/scenar_warning_container"
+        app:strokeColor="@color/scenar_warning_border">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="16dp"
+            android:text="@string/victim_dispatch_simulated"
+            android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge"
+            android:textColor="@color/scenar_warning_on_container" />
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp">
+
+        <LinearLayout
+            android:id="@+id/victim_dispatch_facts"
+            style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_dispatch_ready" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_open_responder_button"
+        style="@style/Widget.SCENAR.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/victim_open_responder" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_back_to_review_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_back_to_review" />
+
+</LinearLayout>

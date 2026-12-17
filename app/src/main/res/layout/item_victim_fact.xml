@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A read-only label and value pair. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginTop="14dp"
+    android:orientation="vertical"
+    android:screenReaderFocusable="true">
+
+    <TextView
+        android:id="@+id/fact_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.SCENAR.Overline"
+        android:textColor="@color/scenar_text_tertiary" />
+
+    <TextView
+        android:id="@+id/fact_value"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+        android:textColor="@color/scenar_text_primary"
+        android:textIsSelectable="true" />
+
+</LinearLayout>
