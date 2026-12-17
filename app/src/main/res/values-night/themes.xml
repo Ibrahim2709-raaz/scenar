@@ -1,16 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Base.Theme.SCENAR" parent="Theme.Material3.Light.NoActionBar">
+    <!-- Dark theme. Colour values come from values-night/colors.xml. -->
+    <style name="Base.Theme.SCENAR" parent="Theme.Material3.Dark.NoActionBar">
         <item name="colorPrimary">@color/scenar_blue</item>
-        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorOnPrimary">@color/scenar_on_fill</item>
         <item name="colorPrimaryContainer">@color/scenar_blue_light</item>
-        <item name="colorOnPrimaryContainer">@color/scenar_navy</item>
+        <item name="colorOnPrimaryContainer">@color/scenar_info_on_container</item>
 
         <item name="colorSecondary">@color/scenar_teal</item>
-        <item name="colorOnSecondary">@color/white</item>
+        <item name="colorOnSecondary">@color/scenar_on_fill</item>
         <item name="colorSecondaryContainer">@color/scenar_teal_light</item>
-        <item name="colorOnSecondaryContainer">@color/scenar_navy</item>
+        <item name="colorOnSecondaryContainer">@color/scenar_care_on_container</item>
 
         <item name="colorSurface">@color/scenar_surface</item>
         <item name="colorOnSurface">@color/scenar_text_primary</item>
@@ -18,15 +19,17 @@
         <item name="colorOnSurfaceVariant">@color/scenar_text_secondary</item>
         <item name="colorOutline">@color/scenar_border</item>
 
-        <item name="colorError">@color/scenar_emergency</item>
-        <item name="colorOnError">@color/white</item>
+        <item name="colorError">@color/scenar_critical</item>
+        <item name="colorOnError">@color/scenar_on_fill</item>
 
         <item name="android:colorBackground">@color/scenar_background</item>
         <item name="android:windowBackground">@color/scenar_background</item>
         <item name="android:statusBarColor">@color/scenar_background</item>
         <item name="android:navigationBarColor">@color/scenar_background</item>
-        <item name="android:windowLightStatusBar">true</item>
-        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+
+        <item name="android:fontFamily">sans</item>
     </style>
 
 </resources>
