@@ -1,5 +1,8 @@
 package com.example.scenar.ui.responder;
 
+import androidx.annotation.ColorRes;
+
+import com.example.scenar.R;
 import com.example.scenar.model.DispatchStatus;
 
 /**
@@ -36,37 +39,41 @@ public final class DispatchStatusStyle {
         }
     }
 
-    public static int color(DispatchStatus status) {
-        if (status == null) return 0xFF475569;
+    /** Strong colour for a status: text, step fill. Returns a colour resource. */
+    @ColorRes
+    public static int colorRes(DispatchStatus status) {
+        if (status == null) return R.color.scenar_neutral;
         switch (status) {
             case SUBMITTED:
-                return 0xFF0277BD;
+                return R.color.scenar_info;
             case REVIEWING:
-                return 0xFF6A1B9A;
+                return R.color.scenar_review;
             case DISPATCHED_SIMULATION:
-                return 0xFFE65100;
+                return R.color.scenar_warning;
             case CLOSED:
-                return 0xFF1B5E20;
+                return R.color.scenar_success;
             case DRAFT:
             default:
-                return 0xFF475569;
+                return R.color.scenar_neutral;
         }
     }
 
-    public static int backgroundColor(DispatchStatus status) {
-        if (status == null) return 0xFFF1F5F9;
+    /** Soft background for a status pill. Returns a colour resource. */
+    @ColorRes
+    public static int backgroundColorRes(DispatchStatus status) {
+        if (status == null) return R.color.scenar_neutral_container;
         switch (status) {
             case SUBMITTED:
-                return 0xFFE1F5FE;
+                return R.color.scenar_info_container;
             case REVIEWING:
-                return 0xFFF3E5F5;
+                return R.color.scenar_review_container;
             case DISPATCHED_SIMULATION:
-                return 0xFFFFF3E0;
+                return R.color.scenar_warning_container;
             case CLOSED:
-                return 0xFFE8F5E9;
+                return R.color.scenar_success_container;
             case DRAFT:
             default:
-                return 0xFFF1F5F9;
+                return R.color.scenar_neutral_container;
         }
     }
 }

@@ -17,8 +17,11 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.ColorInt;
+import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 
@@ -106,8 +109,8 @@ public class ResponderFragment extends Fragment {
             card.setLayoutParams(lp);
             card.setRadius(dpToPx(8));
             card.setStrokeWidth(dpToPx(1));
-            card.setCardBackgroundColor(isSelected ? 0xFF0F172A : 0xFFFFFFFF);
-            card.setStrokeColor(isSelected ? 0xFF38BDF8 : 0xFFCBD5E1);
+            card.setCardBackgroundColor(isSelected ? color(R.color.scenar_navy) : color(R.color.scenar_surface));
+            card.setStrokeColor(isSelected ? color(R.color.scenar_accent_on_dark) : color(R.color.scenar_border));
 
             LinearLayout content = new LinearLayout(requireContext());
             content.setOrientation(LinearLayout.VERTICAL);
@@ -116,20 +119,20 @@ public class ResponderFragment extends Fragment {
             TextView idText = new TextView(requireContext());
             idText.setText(incident.getDisplayId() + (incident.isDemo() ? " (demo)" : ""));
             TextViewCompat.setTextAppearance(idText, R.style.TextAppearance_SCENAR_LabelMedium);
-            idText.setTextColor(isSelected ? 0xFF38BDF8 : 0xFF64748B);
+            idText.setTextColor(isSelected ? color(R.color.scenar_accent_on_dark) : color(R.color.scenar_text_tertiary));
             content.addView(idText);
 
             TextView typeText = new TextView(requireContext());
             String type = incident.getReport().getIncidentType();
             typeText.setText(isBlank(type) ? "Incident type unknown" : type);
             TextViewCompat.setTextAppearance(typeText, R.style.TextAppearance_SCENAR_LabelLarge);
-            typeText.setTextColor(isSelected ? Color.WHITE : 0xFF0F172A);
+            typeText.setTextColor(isSelected ? Color.WHITE : color(R.color.scenar_text_primary));
             content.addView(typeText);
 
             TextView statusText = new TextView(requireContext());
             statusText.setText(ResponderCopy.statusLabel(incident.getStatus()));
             TextViewCompat.setTextAppearance(statusText, R.style.TextAppearance_SCENAR_Caption);
-            statusText.setTextColor(DispatchStatusStyle.color(incident.getStatus()));
+            statusText.setTextColor(color(DispatchStatusStyle.colorRes(incident.getStatus())));
             content.addView(statusText);
 
             card.addView(content);
@@ -153,8 +156,8 @@ public class ResponderFragment extends Fragment {
                 + (activeIncident.isDemo() ? " • Demo data" : ""));
         TextView priorityBadge = root.findViewById(R.id.responder_priority_badge);
         priorityBadge.setText(activeIncident.getPriority().getLabel());
-        priorityBadge.setTextColor(activeIncident.getPriority().getColor());
-        priorityBadge.setBackgroundColor(activeIncident.getPriority().getBackgroundColor());
+        priorityBadge.setTextColor(color(activeIncident.getPriority().getColorRes()));
+        priorityBadge.setBackgroundColor(color(activeIncident.getPriority().getBackgroundColorRes()));
 
         setText(root, R.id.responder_incident_type, report.getIncidentType());
         setText(root, R.id.responder_summary, isBlank(report.getSummary())
@@ -175,37 +178,37 @@ public class ResponderFragment extends Fragment {
 
         if (location.isAvailable()) {
             addDetailCard(details, "GPS coordinates (as reported)",
-                    location.coordinatesText(), 0xFF0284C7, 0xFFE0F2FE);
+                    location.coordinatesText(), color(R.color.scenar_info), color(R.color.scenar_info_container));
         } else {
             addDetailCard(details, "GPS location",
                     ResponderCopy.LOCATION_UNAVAILABLE + "\n" + ResponderCopy.LOCATION_UNAVAILABLE_DETAIL,
-                    0xFFB45309, 0xFFFEF3C7);
+                    color(R.color.scenar_warning), color(R.color.scenar_warning_container));
         }
 
         if (!report.getCriticalConditions().isEmpty()) {
             addDetailCard(details, "Critical conditions",
-                    bullets(report.getCriticalConditions()), 0xFFDC2626, 0xFFFEE2E2);
+                    bullets(report.getCriticalConditions()), color(R.color.scenar_critical), color(R.color.scenar_critical_container));
         } else {
             addDetailCard(details, "Critical conditions", "None reported.",
-                    0xFF64748B, 0xFFF8FAFC);
+                    color(R.color.scenar_text_tertiary), color(R.color.scenar_surface_subtle));
         }
 
         if (!report.getHazards().isEmpty()) {
             addDetailCard(details, "Scene hazards",
-                    bullets(report.getHazards()), 0xFFD97706, 0xFFFEF3C7);
+                    bullets(report.getHazards()), color(R.color.scenar_warning), color(R.color.scenar_warning_container));
         } else {
             addDetailCard(details, "Scene hazards", "None reported.",
-                    0xFF64748B, 0xFFF8FAFC);
+                    color(R.color.scenar_text_tertiary), color(R.color.scenar_surface_subtle));
         }
 
         // Medical flags come only from the filtered dispatch record.
         List<String> medicalFlags = activeIncident.getMedicalFlagsToShow();
         if (!medicalFlags.isEmpty()) {
             addDetailCard(details, ResponderCopy.MEDICAL_TITLE,
-                    bullets(medicalFlags), 0xFF0D9488, 0xFFCCFBF1);
+                    bullets(medicalFlags), color(R.color.scenar_care), color(R.color.scenar_care_container));
         } else {
             addDetailCard(details, "Medical details",
-                    activeIncident.getMedicalEmptyMessage(), 0xFF64748B, 0xFFF8FAFC);
+                    activeIncident.getMedicalEmptyMessage(), color(R.color.scenar_text_tertiary), color(R.color.scenar_surface_subtle));
         }
 
         SharingConsent consent = activeIncident.getConsent();
@@ -213,16 +216,16 @@ public class ResponderFragment extends Fragment {
                 "Location: " + (consent.shareLocation() ? "shared" : "not shared")
                         + "\nMedical details: " + (consent.shareMedicalFlags() ? "shared" : "not shared")
                         + "\nEmergency contacts: " + (consent.notifyEmergencyContacts() ? "may be contacted" : "not to be contacted"),
-                0xFF475569, 0xFFF1F5F9);
+                color(R.color.scenar_text_secondary), color(R.color.scenar_neutral_container));
 
         if (!report.getMissingInformation().isEmpty()) {
             addDetailCard(details, "Missing information (needs confirmation)",
-                    bullets(report.getMissingInformation()), 0xFF64748B, 0xFFF1F5F9);
+                    bullets(report.getMissingInformation()), color(R.color.scenar_text_tertiary), color(R.color.scenar_neutral_container));
         }
 
         if (!report.getUncertainties().isEmpty()) {
             addDetailCard(details, "Uncertainties (needs confirmation)",
-                    bullets(report.getUncertainties()), 0xFF7C3AED, 0xFFEDE9FE);
+                    bullets(report.getUncertainties()), color(R.color.scenar_review), color(R.color.scenar_review_container));
         }
 
         updateStatusViews(root);
@@ -269,8 +272,8 @@ public class ResponderFragment extends Fragment {
 
         TextView statusPill = root.findViewById(R.id.responder_status_pill);
         statusPill.setText(ResponderCopy.statusLabel(current).toUpperCase(Locale.ROOT));
-        statusPill.setTextColor(DispatchStatusStyle.color(current));
-        statusPill.setBackgroundColor(DispatchStatusStyle.backgroundColor(current));
+        statusPill.setTextColor(color(DispatchStatusStyle.colorRes(current)));
+        statusPill.setBackgroundColor(color(DispatchStatusStyle.backgroundColorRes(current)));
 
         LinearLayout stepperContainer = root.findViewById(R.id.status_stepper_container);
         stepperContainer.removeAllViews();
@@ -288,15 +291,15 @@ public class ResponderFragment extends Fragment {
             stepView.setLayoutParams(lp);
 
             if (i == currentIndex) {
-                stepView.setBackgroundColor(DispatchStatusStyle.color(step));
+                stepView.setBackgroundColor(color(DispatchStatusStyle.colorRes(step)));
                 stepView.setTextColor(Color.WHITE);
                 stepView.setTypeface(stepView.getTypeface(), Typeface.BOLD);
             } else if (i < currentIndex) {
-                stepView.setBackgroundColor(0xFFE2E8F0);
-                stepView.setTextColor(0xFF334155);
+                stepView.setBackgroundColor(color(R.color.scenar_divider));
+                stepView.setTextColor(color(R.color.scenar_neutral_on_container));
             } else {
-                stepView.setBackgroundColor(0xFFF1F5F9);
-                stepView.setTextColor(0xFF94A3B8);
+                stepView.setBackgroundColor(color(R.color.scenar_neutral_container));
+                stepView.setTextColor(color(R.color.scenar_text_disabled));
             }
             stepperContainer.addView(stepView);
         }
@@ -334,13 +337,13 @@ public class ResponderFragment extends Fragment {
             TextView header = new TextView(requireContext());
             header.setText(String.format(Locale.ROOT, "[%s] %s", entry.getTimestamp(), entry.getTitle()));
             TextViewCompat.setTextAppearance(header, R.style.TextAppearance_SCENAR_LabelMedium);
-            header.setTextColor(0xFF0F172A);
+            header.setTextColor(color(R.color.scenar_text_primary));
             row.addView(header);
 
             TextView detail = new TextView(requireContext());
             detail.setText(entry.getDetail());
             TextViewCompat.setTextAppearance(detail, R.style.TextAppearance_SCENAR_BodySmall);
-            detail.setTextColor(0xFF475569);
+            detail.setTextColor(color(R.color.scenar_text_secondary));
             row.addView(detail);
 
             timelineContainer.addView(row);
@@ -383,7 +386,7 @@ public class ResponderFragment extends Fragment {
             TextView t = new TextView(requireContext());
             t.setText(log);
             TextViewCompat.setTextAppearance(t, R.style.TextAppearance_SCENAR_Caption);
-            t.setTextColor(0xFF475569);
+            t.setTextColor(color(R.color.scenar_text_secondary));
             t.setPadding(0, dpToPx(2), 0, dpToPx(2));
             logContainer.addView(t);
         }
@@ -416,8 +419,8 @@ public class ResponderFragment extends Fragment {
             card.setLayoutParams(lp);
             card.setRadius(dpToPx(8));
             card.setStrokeWidth(dpToPx(1));
-            card.setCardBackgroundColor(isSelected ? 0xFFF0FDF4 : 0xFFF8FAFC);
-            card.setStrokeColor(isSelected ? 0xFF16A34A : 0xFFE2E8F0);
+            card.setCardBackgroundColor(isSelected ? color(R.color.scenar_success_container) : color(R.color.scenar_surface_subtle));
+            card.setStrokeColor(isSelected ? color(R.color.scenar_success) : color(R.color.scenar_divider));
 
             LinearLayout content = new LinearLayout(requireContext());
             content.setOrientation(LinearLayout.VERTICAL);
@@ -426,7 +429,7 @@ public class ResponderFragment extends Fragment {
             TextView name = new TextView(requireContext());
             name.setText((isSelected ? "◉ " : "○ ") + facility.name());
             TextViewCompat.setTextAppearance(name, R.style.TextAppearance_SCENAR_LabelLarge);
-            name.setTextColor(isSelected ? 0xFF166534 : 0xFF0F172A);
+            name.setTextColor(isSelected ? color(R.color.scenar_success_on_container) : color(R.color.scenar_text_primary));
             content.addView(name);
 
             TextView info = new TextView(requireContext());
@@ -436,7 +439,7 @@ public class ResponderFragment extends Fragment {
                     + "\n" + ResponderCopy.FACILITY_SOURCE_PREFIX + facility.source()
                     + " (reviewed " + facility.lastReviewed() + ")");
             TextViewCompat.setTextAppearance(info, R.style.TextAppearance_SCENAR_BodySmall);
-            info.setTextColor(isSelected ? 0xFF15803D : 0xFF475569);
+            info.setTextColor(isSelected ? color(R.color.scenar_success) : color(R.color.scenar_text_secondary));
             info.setPadding(0, dpToPx(2), 0, 0);
             content.addView(info);
 
@@ -634,7 +637,7 @@ public class ResponderFragment extends Fragment {
 
         TextView body = new TextView(requireContext());
         body.setText(content);
-        body.setTextColor(0xFF1E293B);
+        body.setTextColor(color(R.color.scenar_text_primary));
         TextViewCompat.setTextAppearance(body, R.style.TextAppearance_SCENAR_BodyMedium);
         body.setPadding(0, dpToPx(4), 0, 0);
         inner.addView(body);
@@ -664,5 +667,10 @@ public class ResponderFragment extends Fragment {
 
     private int dpToPx(int dp) {
         return Math.round(dp * getResources().getDisplayMetrics().density);
+    }
+
+    @ColorInt
+    private int color(@ColorRes int res) {
+        return ContextCompat.getColor(requireContext(), res);
     }
 }

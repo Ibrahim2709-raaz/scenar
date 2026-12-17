@@ -68,7 +68,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:text="@string/responder_subtitle"
-                    android:textColor="#C7D6E8"
+                    android:textColor="@color/scenar_text_on_dark_secondary"
                     android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
 
                 <LinearLayout
@@ -84,7 +84,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:text="@string/responder_demo_unit"
-                        android:textColor="#76B7FF"
+                        android:textColor="@color/scenar_accent_on_dark"
                         android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                     <com.google.android.material.button.MaterialButton
@@ -456,9 +456,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
                     android:visibility="gone"
-                    app:cardBackgroundColor="#FEF3C7"
+                    app:cardBackgroundColor="@color/scenar_warning_container"
                     app:cardCornerRadius="8dp"
-                    app:strokeColor="#F59E0B"
+                    app:strokeColor="@color/scenar_warning_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -471,7 +471,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/location_unavailable"
-                            android:textColor="#B45309"
+                            android:textColor="@color/scenar_warning"
                             android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                         <TextView
@@ -480,7 +480,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
                             android:text="@string/location_unavailable_detail"
-                            android:textColor="#78350F"
+                            android:textColor="@color/scenar_warning_on_container"
                             android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -557,9 +557,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#F0FDF4"
+                    app:cardBackgroundColor="@color/scenar_success_container"
                     app:cardCornerRadius="8dp"
-                    app:strokeColor="#86EFAC"
+                    app:strokeColor="@color/scenar_success_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -573,7 +573,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/no_facility_selected"
-                            android:textColor="#166534"
+                            android:textColor="@color/scenar_success_on_container"
                             android:textAppearance="@style/TextAppearance.SCENAR.LabelLarge" />
 
                         <com.google.android.material.button.MaterialButton
@@ -641,9 +641,9 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    app:cardBackgroundColor="#F8FAFC"
+                    app:cardBackgroundColor="@color/scenar_surface_subtle"
                     app:cardCornerRadius="8dp"
-                    app:strokeColor="#CBD5E1"
+                    app:strokeColor="@color/scenar_border"
                     app:strokeWidth="1dp">
 
                     <LinearLayout
@@ -665,7 +665,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text=""
-                            android:textColor="#475569"
+                            android:textColor="@color/scenar_text_secondary"
                             android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -735,7 +735,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:textColor="#B45309"
+                    android:textColor="@color/scenar_warning"
                     android:textAppearance="@style/TextAppearance.SCENAR.Caption"
                     android:visibility="gone" />
 

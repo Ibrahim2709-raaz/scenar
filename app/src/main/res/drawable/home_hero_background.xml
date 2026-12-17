@@ -6,7 +6,7 @@
 
     <gradient
         android:angle="0"
-        android:endColor="#173B68"
+        android:endColor="@color/scenar_hero_end"
         android:startColor="@color/scenar_navy" />
 
 </shape>

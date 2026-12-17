@@ -2,7 +2,6 @@ package com.example.scenar.ui.responder;
 
 import android.content.Context;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.DashPathEffect;
 import android.graphics.Paint;
 import android.graphics.RectF;
@@ -10,6 +9,9 @@ import android.util.AttributeSet;
 import android.view.View;
 
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+
+import com.example.scenar.R;
 
 import java.util.Locale;
 
@@ -54,13 +56,13 @@ public class TacticalMapView extends View {
         ringPaint.setStyle(Paint.Style.STROKE);
         ringPaint.setPathEffect(new DashPathEffect(new float[]{10, 10}, 0));
 
-        incidentPinPaint.setColor(0xFFEF4444);
+        incidentPinPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_incident));
         incidentPinPaint.setStyle(Paint.Style.FILL);
 
         incidentPulsePaint.setColor(0x44EF4444);
         incidentPulsePaint.setStyle(Paint.Style.FILL);
 
-        unitPaint.setColor(0xFF06B6D4);
+        unitPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_unit));
         unitPaint.setStyle(Paint.Style.FILL);
 
         linePaint.setColor(0xAA38BDF8);
@@ -68,11 +70,11 @@ public class TacticalMapView extends View {
         linePaint.setStyle(Paint.Style.STROKE);
         linePaint.setPathEffect(new DashPathEffect(new float[]{12, 8}, 0));
 
-        textPaint.setColor(0xFFE2E8F0);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_label));
         textPaint.setTextSize(28f);
         textPaint.setFakeBoldText(true);
 
-        poiPaint.setColor(0xFF10B981);
+        poiPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_facility));
         poiPaint.setStyle(Paint.Style.FILL);
     }
 
@@ -106,7 +108,7 @@ public class TacticalMapView extends View {
         int h = getHeight();
 
         // Tactical dark background
-        canvas.drawColor(0xFF0F172A);
+        canvas.drawColor(ContextCompat.getColor(getContext(), R.color.map_background));
 
         // Subtle tactical grid
         int step = 60;
@@ -119,7 +121,7 @@ public class TacticalMapView extends View {
 
         if (incidentLat == null || incidentLng == null) {
             textPaint.setTextSize(26f);
-            textPaint.setColor(0xFFFBBF24);
+            textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_hazard));
             canvas.drawText(ResponderCopy.LOCATION_UNAVAILABLE.toUpperCase(Locale.ROOT),
                     24f, h * 0.5f, textPaint);
             return;
@@ -156,18 +158,18 @@ public class TacticalMapView extends View {
 
         // Overlay HUD text labels
         textPaint.setTextSize(24f);
-        textPaint.setColor(0xFFEF4444);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_incident));
         canvas.drawText("INCIDENT: " + incidentLabel, incX + 16f, incY - 12f, textPaint);
 
-        textPaint.setColor(0xFF38BDF8);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_responder));
         canvas.drawText("DEMO UNIT (SIMULATED)", unitX + 16f, unitY + 10f, textPaint);
 
-        textPaint.setColor(0xFF10B981);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_facility));
         canvas.drawText("DEMO FACILITY", hospX - 100f, hospY + 32f, textPaint);
 
         // Tactical HUD telemetry bar at bottom
         textPaint.setTextSize(22f);
-        textPaint.setColor(0xFF94A3B8);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_muted));
         String telemetry = String.format(Locale.ROOT,
                 "REPORTED GPS: %.4f, %.4f | POSITIONS NOT TO SCALE",
                 incidentLat, incidentLng);
@@ -175,7 +177,7 @@ public class TacticalMapView extends View {
 
         // Compass / Mode badge in top left
         textPaint.setTextSize(20f);
-        textPaint.setColor(0xFF38BDF8);
+        textPaint.setColor(ContextCompat.getColor(getContext(), R.color.map_responder));
         canvas.drawText("SCHEMATIC DEMO MAP — SIMULATED, NOT REAL-TIME", 24f, 36f, textPaint);
     }
 
