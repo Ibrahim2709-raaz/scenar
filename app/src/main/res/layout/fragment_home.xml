@@ -331,6 +331,24 @@
 
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Other tools -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="26dp"
+            android:accessibilityHeading="true"
+            android:text="@string/home_tools_title"
+            android:textColor="@color/scenar_text_secondary"
+            android:textAppearance="@style/TextAppearance.SCENAR.Overline" />
+
+        <include
+            android:id="@+id/home_responder_tool"
+            layout="@layout/item_home_tool" />
+
+        <include
+            android:id="@+id/home_beacon_tool"
+            layout="@layout/item_home_tool" />
+
         <TextView
             android:id="@+id/home_status"
             android:layout_width="match_parent"

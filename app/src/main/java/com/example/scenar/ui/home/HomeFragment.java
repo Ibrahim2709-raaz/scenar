@@ -12,12 +12,15 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.annotation.StringRes;
 import androidx.core.content.ContextCompat;
 import androidx.core.location.LocationManagerCompat;
 import androidx.fragment.app.Fragment;
@@ -126,6 +129,13 @@ public final class HomeFragment extends Fragment {
 
         view.findViewById(R.id.open_profile_button)
                 .setOnClickListener(openProfile);
+
+        bindTool(view.findViewById(R.id.home_responder_tool), R.drawable.ic_responder,
+                R.string.home_responder_title, R.string.home_responder_description,
+                () -> ((MainActivity) requireActivity()).showResponderDashboard());
+        bindTool(view.findViewById(R.id.home_beacon_tool), R.drawable.ic_beacon_signal,
+                R.string.home_beacon_title, R.string.home_beacon_description,
+                () -> ((MainActivity) requireActivity()).showBeaconDemo());
 
         view.findViewById(R.id.home_profile_button)
                 .setOnClickListener(openProfile);
@@ -347,5 +357,14 @@ public final class HomeFragment extends Fragment {
         return separator < 0
                 ? trimmed
                 : trimmed.substring(0, separator);
+    }
+
+    /** Fills one home "tool" row (item_home_tool) and makes the whole card the touch target. */
+    private static void bindTool(View card, @DrawableRes int icon, @StringRes int title,
+                                 @StringRes int description, Runnable action) {
+        ((ImageView) card.findViewById(R.id.tool_icon)).setImageResource(icon);
+        ((TextView) card.findViewById(R.id.tool_title)).setText(title);
+        ((TextView) card.findViewById(R.id.tool_description)).setText(description);
+        card.setOnClickListener(ignored -> action.run());
     }
 }
