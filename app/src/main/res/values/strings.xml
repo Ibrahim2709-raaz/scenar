@@ -364,4 +364,10 @@
     <string name="victim_location_timed_out">Location timed out. You can retry or enter an address or landmark.</string>
     <string name="victim_location_none_received">No location was received. You can retry or enter an address or landmark.</string>
     <string name="victim_location_unavailable">Device location is unavailable. Enter an address or landmark instead.</string>
+
+    <!-- Responder queue -->
+    <string name="responder_queue_demo_id">%1$s (demo)</string>
+    <string name="responder_type_unknown">Incident type unknown</string>
+    <string name="responder_queue_card_description">%1$s, %2$s, %3$s</string>
+    <string name="responder_step_current">%1$s, current step</string>
 </resources>
