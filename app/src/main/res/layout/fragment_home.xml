@@ -96,7 +96,7 @@
             app:cardBackgroundColor="@color/scenar_surface"
             app:cardCornerRadius="24dp"
             app:cardElevation="1dp"
-            app:strokeColor="#F4B3AD"
+            app:strokeColor="@color/scenar_critical_border"
             app:strokeWidth="1dp">
 
             <LinearLayout

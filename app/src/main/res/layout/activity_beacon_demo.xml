@@ -52,7 +52,7 @@
             app:cardBackgroundColor="@color/scenar_emergency_light"
             app:cardCornerRadius="14dp"
             app:cardElevation="0dp"
-            app:strokeColor="#F4ACA6"
+            app:strokeColor="@color/scenar_critical_border"
             app:strokeWidth="1dp">
 
             <LinearLayout

@@ -1,33 +1,40 @@
 package com.example.scenar.ui.responder;
 
+import androidx.annotation.ColorRes;
+
+import com.example.scenar.R;
 import com.example.scenar.model.IncidentReport;
 
 public enum PriorityLevel {
-    CRITICAL("CRITICAL PRIORITY", 0xFFB00020, 0xFFFFEBEE),
-    HIGH("HIGH PRIORITY", 0xFFD84315, 0xFFFBE9E7),
-    MEDIUM("MEDIUM PRIORITY", 0xFFE65100, 0xFFFFF3E0),
-    LOW("LOW PRIORITY", 0xFF2E7D32, 0xFFE8F5E9);
+    CRITICAL("CRITICAL PRIORITY", R.color.scenar_critical, R.color.scenar_critical_container),
+    HIGH("HIGH PRIORITY", R.color.scenar_high, R.color.scenar_high_container),
+    MEDIUM("MEDIUM PRIORITY", R.color.scenar_warning, R.color.scenar_warning_container),
+    LOW("LOW PRIORITY", R.color.scenar_success, R.color.scenar_success_container);
 
     private final String label;
-    private final int color;
-    private final int backgroundColor;
+    @ColorRes
+    private final int colorRes;
+    @ColorRes
+    private final int backgroundColorRes;
 
-    PriorityLevel(String label, int color, int backgroundColor) {
+    PriorityLevel(String label, @ColorRes int colorRes, @ColorRes int backgroundColorRes) {
         this.label = label;
-        this.color = color;
-        this.backgroundColor = backgroundColor;
+        this.colorRes = colorRes;
+        this.backgroundColorRes = backgroundColorRes;
     }
 
     public String getLabel() {
         return label;
     }
 
-    public int getColor() {
-        return color;
+    @ColorRes
+    public int getColorRes() {
+        return colorRes;
     }
 
-    public int getBackgroundColor() {
-        return backgroundColor;
+    @ColorRes
+    public int getBackgroundColorRes() {
+        return backgroundColorRes;
     }
 
     public static PriorityLevel calculate(IncidentReport report) {
