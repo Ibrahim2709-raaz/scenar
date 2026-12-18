@@ -15,7 +15,6 @@ import androidx.fragment.app.Fragment;
 import com.example.scenar.ui.beacon.BeaconDemoActivity;
 import com.example.scenar.ui.home.HomeFragment;
 import com.example.scenar.ui.responder.ResponderFragment;
-import com.example.scenar.ui.review.ReviewFragment;
 import com.example.scenar.ui.victim.VictimReportActivity;
 import androidx.core.splashscreen.SplashScreen;
 
@@ -71,10 +70,6 @@ public class MainActivity extends AppCompatActivity {
         victimReporter.launch(
                 new Intent(this, VictimReportActivity.class)
         );
-    }
-
-    public void showReview() {
-        navigateTo(new ReviewFragment(), true);
     }
 
     public void showResponderDashboard() {
