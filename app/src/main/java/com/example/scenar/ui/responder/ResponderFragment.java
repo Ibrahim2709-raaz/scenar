@@ -5,8 +5,8 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
 import android.content.Intent;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
-import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -22,6 +22,7 @@ import androidx.annotation.ColorRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.core.widget.TextViewCompat;
 import androidx.fragment.app.Fragment;
 
@@ -100,42 +101,34 @@ public class ResponderFragment extends Fragment {
         for (ResponderIncident incident : incidentList) {
             final boolean isSelected = incident == activeIncident;
 
-            MaterialCardView card = new MaterialCardView(requireContext());
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.WRAP_CONTENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT
-            );
-            lp.rightMargin = dpToPx(8);
-            card.setLayoutParams(lp);
-            card.setRadius(dpToPx(8));
-            card.setStrokeWidth(dpToPx(1));
+            MaterialCardView card = (MaterialCardView) LayoutInflater.from(requireContext())
+                    .inflate(R.layout.item_responder_queue_card, queueContainer, false);
             card.setCardBackgroundColor(isSelected ? color(R.color.scenar_navy) : color(R.color.scenar_surface));
             card.setStrokeColor(isSelected ? color(R.color.scenar_accent_on_dark) : color(R.color.scenar_border));
+            card.setSelected(isSelected);
+            card.findViewById(R.id.queue_severity_bar)
+                    .setBackgroundColor(color(incident.getPriority().getColorRes()));
 
-            LinearLayout content = new LinearLayout(requireContext());
-            content.setOrientation(LinearLayout.VERTICAL);
-            content.setPadding(dpToPx(12), dpToPx(8), dpToPx(12), dpToPx(8));
-
-            TextView idText = new TextView(requireContext());
-            idText.setText(incident.getDisplayId() + (incident.isDemo() ? " (demo)" : ""));
-            TextViewCompat.setTextAppearance(idText, R.style.TextAppearance_SCENAR_LabelMedium);
+            TextView idText = card.findViewById(R.id.queue_incident_id);
+            idText.setText(incident.isDemo()
+                    ? getString(R.string.responder_queue_demo_id, incident.getDisplayId())
+                    : incident.getDisplayId());
             idText.setTextColor(isSelected ? color(R.color.scenar_accent_on_dark) : color(R.color.scenar_text_tertiary));
-            content.addView(idText);
 
-            TextView typeText = new TextView(requireContext());
+            TextView typeText = card.findViewById(R.id.queue_incident_type);
             String type = incident.getReport().getIncidentType();
-            typeText.setText(isBlank(type) ? "Incident type unknown" : type);
-            TextViewCompat.setTextAppearance(typeText, R.style.TextAppearance_SCENAR_LabelLarge);
+            typeText.setText(isBlank(type) ? getString(R.string.responder_type_unknown) : type);
             typeText.setTextColor(isSelected ? Color.WHITE : color(R.color.scenar_text_primary));
-            content.addView(typeText);
 
-            TextView statusText = new TextView(requireContext());
+            TextView statusText = card.findViewById(R.id.queue_incident_status);
             statusText.setText(ResponderCopy.statusLabel(incident.getStatus()));
-            TextViewCompat.setTextAppearance(statusText, R.style.TextAppearance_SCENAR_Caption);
             statusText.setTextColor(color(DispatchStatusStyle.colorRes(incident.getStatus())));
-            content.addView(statusText);
+            ViewCompat.setBackgroundTintList(statusText,
+                    ColorStateList.valueOf(color(DispatchStatusStyle.backgroundColorRes(incident.getStatus()))));
 
-            card.addView(content);
+            card.setContentDescription(getString(R.string.responder_queue_card_description,
+                    typeText.getText(), incident.getPriority().getLabel().toLowerCase(Locale.ROOT),
+                    statusText.getText()));
             card.setOnClickListener(v -> {
                 activeIncident = incident;
                 setupQueueTabs(root);
@@ -157,7 +150,8 @@ public class ResponderFragment extends Fragment {
         TextView priorityBadge = root.findViewById(R.id.responder_priority_badge);
         priorityBadge.setText(activeIncident.getPriority().getLabel());
         priorityBadge.setTextColor(color(activeIncident.getPriority().getColorRes()));
-        priorityBadge.setBackgroundColor(color(activeIncident.getPriority().getBackgroundColorRes()));
+        ViewCompat.setBackgroundTintList(priorityBadge,
+                ColorStateList.valueOf(color(activeIncident.getPriority().getBackgroundColorRes())));
 
         setText(root, R.id.responder_incident_type, report.getIncidentType());
         setText(root, R.id.responder_summary, isBlank(report.getSummary())
@@ -273,7 +267,8 @@ public class ResponderFragment extends Fragment {
         TextView statusPill = root.findViewById(R.id.responder_status_pill);
         statusPill.setText(ResponderCopy.statusLabel(current).toUpperCase(Locale.ROOT));
         statusPill.setTextColor(color(DispatchStatusStyle.colorRes(current)));
-        statusPill.setBackgroundColor(color(DispatchStatusStyle.backgroundColorRes(current)));
+        ViewCompat.setBackgroundTintList(statusPill,
+                ColorStateList.valueOf(color(DispatchStatusStyle.backgroundColorRes(current))));
 
         LinearLayout stepperContainer = root.findViewById(R.id.status_stepper_container);
         stepperContainer.removeAllViews();
@@ -283,22 +278,25 @@ public class ResponderFragment extends Fragment {
 
             TextView stepView = new TextView(requireContext());
             stepView.setText(ResponderCopy.statusLabel(step));
-            TextViewCompat.setTextAppearance(stepView, R.style.TextAppearance_SCENAR_Caption);
-            stepView.setPadding(dpToPx(8), dpToPx(4), dpToPx(8), dpToPx(4));
+            TextViewCompat.setTextAppearance(stepView, R.style.TextAppearance_SCENAR_LabelMedium);
+            stepView.setPadding(dpToPx(6), dpToPx(6), dpToPx(6), dpToPx(6));
+            stepView.setGravity(android.view.Gravity.CENTER);
+            stepView.setMinHeight(dpToPx(32));
+            stepView.setBackgroundResource(R.drawable.bg_pill);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f);
             lp.setMarginEnd(dpToPx(4));
             stepView.setLayoutParams(lp);
 
             if (i == currentIndex) {
-                stepView.setBackgroundColor(color(DispatchStatusStyle.colorRes(step)));
+                tint(stepView, DispatchStatusStyle.colorRes(step));
                 stepView.setTextColor(color(R.color.scenar_on_fill));
-                stepView.setTypeface(stepView.getTypeface(), Typeface.BOLD);
+                stepView.setContentDescription(getString(R.string.responder_step_current, stepView.getText()));
             } else if (i < currentIndex) {
-                stepView.setBackgroundColor(color(R.color.scenar_divider));
+                tint(stepView, R.color.scenar_divider);
                 stepView.setTextColor(color(R.color.scenar_neutral_on_container));
             } else {
-                stepView.setBackgroundColor(color(R.color.scenar_neutral_container));
+                tint(stepView, R.color.scenar_neutral_container);
                 stepView.setTextColor(color(R.color.scenar_text_disabled));
             }
             stepperContainer.addView(stepView);
@@ -342,7 +340,7 @@ public class ResponderFragment extends Fragment {
 
             TextView detail = new TextView(requireContext());
             detail.setText(entry.getDetail());
-            TextViewCompat.setTextAppearance(detail, R.style.TextAppearance_SCENAR_BodySmall);
+            TextViewCompat.setTextAppearance(detail, R.style.TextAppearance_SCENAR_BodyMedium);
             detail.setTextColor(color(R.color.scenar_text_secondary));
             row.addView(detail);
 
@@ -438,12 +436,11 @@ public class ResponderFragment extends Fragment {
                     + "\n" + location.facilityEtaText(facility)
                     + "\n" + ResponderCopy.FACILITY_SOURCE_PREFIX + facility.source()
                     + " (reviewed " + facility.lastReviewed() + ")");
-            TextViewCompat.setTextAppearance(info, R.style.TextAppearance_SCENAR_BodySmall);
+            TextViewCompat.setTextAppearance(info, R.style.TextAppearance_SCENAR_BodyMedium);
             info.setTextColor(isSelected ? color(R.color.scenar_success) : color(R.color.scenar_text_secondary));
             info.setPadding(0, dpToPx(2), 0, 0);
             content.addView(info);
 
-            card.addView(content);
             card.setOnClickListener(v -> {
                 selectedFacility = facility;
                 bindFacilities(root, location);
@@ -667,6 +664,10 @@ public class ResponderFragment extends Fragment {
 
     private int dpToPx(int dp) {
         return Math.round(dp * getResources().getDisplayMetrics().density);
+    }
+
+    private void tint(View view, @ColorRes int res) {
+        ViewCompat.setBackgroundTintList(view, ColorStateList.valueOf(color(res)));
     }
 
     @ColorInt

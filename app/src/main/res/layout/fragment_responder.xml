@@ -69,7 +69,7 @@
                     android:layout_marginTop="2dp"
                     android:text="@string/responder_subtitle"
                     android:textColor="@color/scenar_text_on_dark_secondary"
-                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -159,8 +159,8 @@
                         android:id="@+id/responder_priority_badge"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@color/responder_bg"
-                        android:paddingHorizontal="10dp"
+                        android:background="@drawable/bg_pill"
+                        android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
                         android:text="CRITICAL PRIORITY"
                         android:textColor="@color/responder_critical"
@@ -307,6 +307,7 @@
                         android:id="@+id/responder_status_pill"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
                         android:text="@string/status_submitted_placeholder"
@@ -447,7 +448,7 @@
                     android:layout_marginTop="4dp"
                     android:text="@string/location_unavailable"
                     android:textColor="@color/responder_text_secondary"
-                    android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
+                    android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
 
                 <!-- Missing-Coordinate Fallback View (V4 Requirement) -->
                 <com.google.android.material.card.MaterialCardView
@@ -481,7 +482,7 @@
                             android:layout_marginTop="4dp"
                             android:text="@string/location_unavailable_detail"
                             android:textColor="@color/scenar_warning_on_container"
-                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -666,7 +667,7 @@
                             android:layout_marginTop="6dp"
                             android:text=""
                             android:textColor="@color/scenar_text_secondary"
-                            android:textAppearance="@style/TextAppearance.SCENAR.BodySmall" />
+                            android:textAppearance="@style/TextAppearance.SCENAR.BodyMedium" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
