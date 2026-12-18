@@ -17,6 +17,7 @@
         android:paddingBottom="28dp">
 
         <TextView
+            android:accessibilityHeading="true"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:background="@color/scenar_teal_light"
@@ -111,6 +112,7 @@
                     android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
@@ -130,7 +132,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/start_beacon_button"
                     android:layout_width="match_parent"
-                    android:layout_height="58dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="58dp"
                     android:layout_marginTop="18dp"
                     android:text="@string/start_emergency_beacon"
                     android:textColor="@color/white"
@@ -142,7 +145,8 @@
                     android:id="@+id/stop_beacon_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:layout_marginTop="8dp"
                     android:text="@string/stop_emergency_beacon"
                     android:textColor="@color/scenar_emergency"
@@ -221,6 +225,7 @@
                     android:textAppearance="@style/TextAppearance.SCENAR.LabelMedium" />
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="14dp"
@@ -240,7 +245,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/start_scan_button"
                     android:layout_width="match_parent"
-                    android:layout_height="58dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="58dp"
                     android:layout_marginTop="18dp"
                     android:text="@string/start_responder_scan"
                     android:textColor="@color/scenar_on_fill"
@@ -252,7 +258,8 @@
                     android:id="@+id/stop_scan_button"
                     style="@style/Widget.Material3.Button.OutlinedButton"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="52dp"
                     android:layout_marginTop="8dp"
                     android:text="@string/stop_responder_scan"
                     android:textColor="@color/scenar_blue"

@@ -56,6 +56,7 @@
                 android:padding="18dp">
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:id="@+id/responder_title"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -91,7 +92,8 @@
                         android:id="@+id/btn_load_sample_json"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="0dp"
                         android:text="@string/load_sample_json"
@@ -296,6 +298,7 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:accessibilityHeading="true"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
@@ -333,7 +336,8 @@
                         android:id="@+id/btn_status_review"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_review"
@@ -343,7 +347,8 @@
                         android:id="@+id/btn_status_dispatch"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginEnd="4dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_dispatch"
@@ -353,7 +358,8 @@
                         android:id="@+id/btn_status_close"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_weight="1"
                         android:text="@string/status_action_close"
                         android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
@@ -363,7 +369,8 @@
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btn_advance_status"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
                     android:layout_marginTop="8dp"
                     android:text="@string/advance_status"
                     android:textAppearance="@style/TextAppearance.SCENAR.Button" />
@@ -393,7 +400,8 @@
                         android:id="@+id/btn_add_note"
                         style="@style/Widget.Material3.Button.TonalButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="54dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="54dp"
                         android:layout_marginStart="8dp"
                         android:text="@string/add_note"
                         android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
@@ -435,6 +443,7 @@
                 android:padding="18dp">
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/map_title"
@@ -503,7 +512,8 @@
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/btn_open_navigation"
                         android:layout_width="0dp"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_weight="1"
                         android:text="@string/open_navigation"
                         android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
@@ -512,7 +522,8 @@
                         android:id="@+id/btn_copy_coordinates"
                         style="@style/Widget.Material3.Button.OutlinedButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="48dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:layout_marginStart="8dp"
                         android:text="@string/copy_coordinates"
                         android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
@@ -539,6 +550,7 @@
                 android:padding="18dp">
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/facility_routing_title"
@@ -580,7 +592,8 @@
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/btn_route_to_selected_facility"
                             android:layout_width="match_parent"
-                            android:layout_height="44dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
                             android:layout_marginTop="8dp"
                             android:text="@string/open_facility_directions"
                             android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
@@ -623,6 +636,7 @@
                 android:padding="18dp">
 
                 <TextView
+                    android:accessibilityHeading="true"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="@string/contact_notification_title"
@@ -675,7 +689,8 @@
                     android:id="@+id/btn_simulate_notification"
                     style="@style/Widget.Material3.Button.TonalButton"
                     android:layout_width="match_parent"
-                    android:layout_height="48dp"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
                     android:layout_marginTop="12dp"
                     android:text="@string/simulate_notification_button"
                     android:textAppearance="@style/TextAppearance.SCENAR.Button" />
@@ -798,7 +813,8 @@
                         android:id="@+id/btn_copy_json"
                         style="@style/Widget.Material3.Button.TextButton"
                         android:layout_width="wrap_content"
-                        android:layout_height="36dp"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
                         android:text="@string/copy_json"
                         android:textAppearance="@style/TextAppearance.SCENAR.Button.Small" />
                 </LinearLayout>
@@ -821,7 +837,8 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/start_new_report_button"
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
+            android:minHeight="56dp"
             android:layout_marginTop="24dp"
             android:layout_marginBottom="20dp"
             android:text="@string/start_new_report"
