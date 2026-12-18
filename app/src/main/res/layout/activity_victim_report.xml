@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/victim_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/scenar_background"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/victim_toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/scenar_background"
+        app:navigationContentDescription="@string/victim_navigate_back"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:subtitleTextAppearance="@style/TextAppearance.SCENAR.Caption"
+        app:subtitleTextColor="@color/scenar_text_secondary"
+        app:titleTextAppearance="@style/TextAppearance.SCENAR.TitleMedium"
+        app:titleTextColor="@color/scenar_text_primary" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/victim_step_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="3"
+        app:indicatorColor="@color/scenar_blue"
+        app:trackColor="@color/scenar_divider"
+        app:trackThickness="4dp" />
+
+    <ScrollView
+        android:id="@+id/victim_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:id="@+id/victim_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="16dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="32dp" />
+
+    </ScrollView>
+
+</LinearLayout>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SCENAR.Text.ScreenTitle"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_home_title" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="18dp"
+        app:cardBackgroundColor="@color/scenar_critical_container"
+        app:strokeColor="@color/scenar_critical_border">
+
+        <LinearLayout style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_home_emergency_title"
+                android:textAppearance="@style/TextAppearance.SCENAR.TitleLarge"
+                android:textColor="@color/scenar_critical" />
+
+            <TextView
+                style="@style/SCENAR.Text.Body"
+                android:layout_marginTop="6dp"
+                android:text="@string/victim_home_emergency_body"
+                android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge"
+                android:textColor="@color/scenar_critical_on_container" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        style="@style/SCENAR.Text.Body"
+        android:layout_marginTop="20dp"
+        android:text="@string/victim_home_intro"
+        android:textAppearance="@style/TextAppearance.SCENAR.BodyLarge" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_start_button"
+        style="@style/Widget.SCENAR.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="@string/victim_start_report" />
+
+    <TextView
+        style="@style/SCENAR.Text.Body"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_home_note" />
+
+</LinearLayout>

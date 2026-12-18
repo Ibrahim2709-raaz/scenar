@@ -132,7 +132,7 @@ public class VictimReportFlowTest {
             onView(withId(R.id.report_emergency_button)).perform(click());
             enterDescription();
             tap("Continue");
-            tap("Generate practice report");
+            tap("Generate report");
             visible("Review your report");
             onView(withHint("Number of people, or blank"))
                     .perform(scrollTo(), replaceText("1"), closeSoftKeyboard());
@@ -179,7 +179,7 @@ public class VictimReportFlowTest {
             onView(withId(R.id.report_emergency_button)).perform(click());
             enterDescription();
             tap("Continue");
-            tap("Generate practice report");
+            tap("Generate report");
             visible("Review your report");
             onView(withHint("Leave blank if location is unknown"))
                     .perform(scrollTo(), replaceText("Practice Hall"), closeSoftKeyboard());
@@ -217,7 +217,7 @@ public class VictimReportFlowTest {
                      ActivityScenario.launch(VictimReportActivity.class)) {
             enterDescription();
             tap("Continue");
-            tap("Generate practice report");
+            tap("Generate report");
             visible("Review your report");
             for (String label : consentLabels) {
                 tap(label);
@@ -227,7 +227,7 @@ public class VictimReportFlowTest {
             tap("Edit incident details");
             onView(withHint("Street, room, or nearby landmark"))
                     .perform(scrollTo(), replaceText("Updated Practice Hall"), closeSoftKeyboard());
-            tap("Generate practice report");
+            tap("Generate report");
             visible("Review your report");
             for (String label : consentLabels) {
                 onView(withText(label)).perform(scrollTo()).check(matches(not(isChecked())));
@@ -282,7 +282,7 @@ public class VictimReportFlowTest {
     private void generateReportForProfileReview() {
         enterDescription();
         tap("Continue");
-        tap("Generate practice report");
+        tap("Generate report");
         visible("Review your report");
     }
 

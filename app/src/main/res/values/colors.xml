@@ -35,8 +35,6 @@
 
     <!-- Text and icons on strong fills (blue, teal, status fills). White here, dark in night mode. -->
     <color name="scenar_on_fill">#FFFFFFFF</color>
-    <!-- Fixed light background for screens that are not dark-mode ready yet (victim flow). -->
-    <color name="scenar_background_light_fixed">#F4F7FB</color>
 
     <!--
         Semantic roles. Each role has:

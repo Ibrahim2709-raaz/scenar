@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <TextView
+        style="@style/SCENAR.Text.StepLabel"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_step_context" />
+
+    <TextView
+        style="@style/SCENAR.Text.ScreenTitle"
+        android:layout_marginTop="12dp"
+        android:text="@string/victim_context_title" />
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp">
+
+        <LinearLayout
+            android:id="@+id/victim_location_card"
+            style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_location_title" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/victim_locate_button"
+                style="@style/Widget.SCENAR.Button.Outlined"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="@string/victim_use_device_location"
+                app:icon="@drawable/ic_my_location"
+                app:iconGravity="textStart" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/victim_clear_location_button"
+                style="@style/Widget.SCENAR.Button.Text"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/victim_remove_coordinates" />
+
+            <TextView
+                android:id="@+id/victim_location_status"
+                style="@style/SCENAR.Text.Status"
+                android:layout_marginTop="8dp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.SCENAR.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp">
+
+        <LinearLayout
+            android:id="@+id/victim_medical_card"
+            style="@style/SCENAR.CardContent">
+
+            <TextView
+                style="@style/SCENAR.Text.CardTitle"
+                android:text="@string/victim_medical_title" />
+
+            <TextView
+                style="@style/SCENAR.Text.Body"
+                android:layout_marginTop="4dp"
+                android:text="@string/victim_medical_body" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_generate_button"
+        style="@style/Widget.SCENAR.Button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="20dp"
+        android:text="@string/victim_generate_report" />
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/victim_generation_progress"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:contentDescription="@string/victim_generating_description"
+        android:indeterminate="true"
+        android:visibility="gone"
+        app:indicatorColor="@color/scenar_blue"
+        app:trackColor="@color/scenar_divider"
+        app:trackCornerRadius="2dp" />
+
+    <TextView
+        android:id="@+id/victim_generation_status"
+        style="@style/SCENAR.Text.Status"
+        android:layout_marginTop="8dp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/victim_retry_button"
+        style="@style/Widget.SCENAR.Button.Outlined"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/victim_retry_generation"
+        android:visibility="gone" />
+
+</LinearLayout>
