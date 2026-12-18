@@ -9,6 +9,8 @@ import android.os.Handler;
 
 import androidx.core.location.LocationManagerCompat;
 
+import com.example.scenar.R;
+
 /** One-shot device location request with a timeout. Reports progress as user-facing messages. */
 final class DeviceLocator {
     static final long TIMEOUT_MS = 12_000;
@@ -42,7 +44,7 @@ final class DeviceLocator {
     void start() {
         LocationManager manager = context.getSystemService(LocationManager.class);
         if (manager == null || !LocationManagerCompat.isLocationEnabled(manager)) {
-            listener.onLocationMessage("Device location is off. Turn it on or enter an address or landmark.");
+            listener.onLocationMessage(context.getString(R.string.victim_location_off));
             return;
         }
         boolean precise = context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -50,16 +52,16 @@ final class DeviceLocator {
         String provider = precise && manager.isProviderEnabled(LocationManager.GPS_PROVIDER)
                 ? LocationManager.GPS_PROVIDER : LocationManager.NETWORK_PROVIDER;
         if (!manager.isProviderEnabled(provider)) {
-            listener.onLocationMessage("No location provider is available. Enter an address or landmark.");
+            listener.onLocationMessage(context.getString(R.string.victim_location_no_provider));
             return;
         }
         CancellationSignal signal = new CancellationSignal();
         request = signal;
-        listener.onLocationMessage("Getting device location… You can enter a location manually.");
+        listener.onLocationMessage(context.getString(R.string.victim_location_getting));
         handler.postDelayed(() -> {
             if (request != signal) return;
             cancel();
-            listener.onLocationMessage("Location timed out. You can retry or enter an address or landmark.");
+            listener.onLocationMessage(context.getString(R.string.victim_location_timed_out));
         }, TIMEOUT_MS);
 
         try {
@@ -67,7 +69,7 @@ final class DeviceLocator {
                 if (request != signal) return;
                 request = null;
                 if (point == null) {
-                    listener.onLocationMessage("No location was received. You can retry or enter an address or landmark.");
+                    listener.onLocationMessage(context.getString(R.string.victim_location_none_received));
                     return;
                 }
                 listener.onCoordinates(new VictimReportDraft.Coordinates(point.getLatitude(),
@@ -75,7 +77,7 @@ final class DeviceLocator {
             });
         } catch (IllegalArgumentException | SecurityException error) {
             cancel();
-            listener.onLocationMessage("Device location is unavailable. Enter an address or landmark instead.");
+            listener.onLocationMessage(context.getString(R.string.victim_location_unavailable));
         }
     }
 

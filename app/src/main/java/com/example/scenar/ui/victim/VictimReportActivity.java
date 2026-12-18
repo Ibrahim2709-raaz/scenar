@@ -20,6 +20,7 @@ import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.activity.result.ActivityResult;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
@@ -71,10 +72,6 @@ public final class VictimReportActivity extends AppCompatActivity {
     private static final int DESCRIPTION_LIMIT = 2500;
     private static final String[] CATEGORIES = {
             "unspecified", "medical", "injury", "fire", "personal-safety", "other"
-    };
-    private static final String[] CATEGORY_LABELS = {
-            "Unsure or not specified", "Medical incident", "Injury or accident",
-            "Fire or smoke", "Personal safety", "Other"
     };
 
     private VictimReportViewModel viewModel;
@@ -131,7 +128,7 @@ public final class VictimReportActivity extends AppCompatActivity {
             @Override
             public void onCoordinates(VictimReportDraft.Coordinates coordinates) {
                 draft.coordinates = coordinates;
-                locationMessage("Coordinates added.");
+                locationMessage(getString(R.string.victim_msg_coordinates_added));
             }
         });
 
@@ -139,7 +136,8 @@ public final class VictimReportActivity extends AppCompatActivity {
         stepProgress = findViewById(R.id.victim_step_progress);
         scroll = findViewById(R.id.victim_scroll);
         content = findViewById(R.id.victim_content);
-        toolbar.setNavigationOnClickListener(view -> onBackPressed());
+        getOnBackPressedDispatcher().addCallback(this, stepBack);
+        toolbar.setNavigationOnClickListener(view -> getOnBackPressedDispatcher().onBackPressed());
 
         View root = findViewById(R.id.victim_root);
         ViewCompat.setOnApplyWindowInsetsListener(root, (view, windowInsets) -> {
@@ -158,7 +156,7 @@ public final class VictimReportActivity extends AppCompatActivity {
     protected void onDestroy() {
         if (locator.isRunning()) {
             cancelLocation();
-            draft.locationNotice = "Location request ended. You can try again.";
+            draft.locationNotice = getString(R.string.victim_msg_location_request_ended_try_again);
         }
         super.onDestroy();
     }
@@ -178,19 +176,27 @@ public final class VictimReportActivity extends AppCompatActivity {
         scroll.scrollTo(0, 0);
     }
 
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
-        switch (draft.screen) {
-            case DISPATCH -> go(Screen.REVIEW);
-            case REVIEW -> {
-                if (!draft.exportBusy()) go(Screen.CONTEXT);
+    /**
+     * Back steps through the flow (review → context → details → home). On the first screen the
+     * callback is disabled, so the system handles back and the predictive-back animation plays.
+     */
+    private final OnBackPressedCallback stepBack = new OnBackPressedCallback(false) {
+        @Override
+        public void handleOnBackPressed() {
+            switch (draft.screen) {
+                case DISPATCH -> go(Screen.REVIEW);
+                case REVIEW -> {
+                    if (!draft.exportBusy()) go(Screen.CONTEXT);
+                }
+                case CONTEXT -> backToDetails();
+                case DETAILS -> backToHome();
+                case HOME -> {
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                }
             }
-            case CONTEXT -> backToDetails();
-            case DETAILS -> backToHome();
-            case HOME -> super.onBackPressed();
         }
-    }
+    };
 
     // ---------------------------------------------------------------------------------------------
     // Rendering
@@ -199,6 +205,7 @@ public final class VictimReportActivity extends AppCompatActivity {
         content.removeAllViews();
         reviewFields.clear();
         updateChrome();
+        stepBack.setEnabled(draft.screen != Screen.HOME);
         switch (draft.screen) {
             case HOME -> showHome();
             case DETAILS -> showDetails();
@@ -220,7 +227,7 @@ public final class VictimReportActivity extends AppCompatActivity {
         toolbar.setSubtitle(R.string.victim_toolbar_subtitle);
         stepProgress.setVisibility(draft.screen == Screen.HOME ? View.INVISIBLE : View.VISIBLE);
         stepProgress.setProgressCompat(step, true);
-        stepProgress.setContentDescription(step == 0 ? null : "Step " + step + " of 3");
+        stepProgress.setContentDescription(step == 0 ? null : getString(R.string.victim_step_progress, step));
         String title = switch (draft.screen) {
             case HOME -> getString(R.string.victim_home_title);
             case DETAILS -> getString(R.string.victim_details_title);
@@ -228,7 +235,7 @@ public final class VictimReportActivity extends AppCompatActivity {
             case REVIEW -> getString(R.string.victim_review_title);
             case DISPATCH -> getString(R.string.victim_dispatch_title);
         };
-        setTitle(title + " · SCENAR");
+        setTitle(getString(R.string.victim_window_title, title));
         ViewCompat.setAccessibilityPaneTitle(content, title);
     }
 
@@ -245,12 +252,13 @@ public final class VictimReportActivity extends AppCompatActivity {
         View step = inflateStep(R.layout.victim_step_details);
 
         MaterialAutoCompleteTextView category = step.findViewById(R.id.victim_category_input);
-        category.setSimpleItems(CATEGORY_LABELS);
-        category.setText(CATEGORY_LABELS[draft.category], false);
+        String[] categoryLabels = getResources().getStringArray(R.array.victim_category_labels);
+        category.setSimpleItems(categoryLabels);
+        category.setText(categoryLabels[draft.category], false);
         category.setOnItemClickListener((parent, view, position, id) -> draft.category = position);
 
         descriptionField = field(step.findViewById(R.id.victim_description_container),
-                "Description (required)", draft.description, "Type what happened here", 4,
+                getString(R.string.victim_msg_description_required), draft.description, getString(R.string.victim_msg_type_what_happened_here), 4,
                 DESCRIPTION_LIMIT, value -> draft.description = value);
         TextInputLayout descriptionLayout = layoutOf(descriptionField);
         descriptionLayout.setCounterEnabled(true);
@@ -259,12 +267,12 @@ public final class VictimReportActivity extends AppCompatActivity {
         step.findViewById(R.id.victim_speak_button).setOnClickListener(view -> startDictation());
         voiceStatus = step.findViewById(R.id.victim_voice_status);
         voiceStatus.setText(draft.voiceNotice.isEmpty()
-                ? "Your phone’s speech service may process audio online. Use fictional details."
+                ? getString(R.string.victim_msg_phones_speech_service_process_audio)
                 : draft.voiceNotice);
 
         step.findViewById(R.id.victim_continue_button).setOnClickListener(view -> {
             if (draft.description.trim().isEmpty()) {
-                showFieldError(descriptionField, "Enter a short description or use dictation.");
+                showFieldError(descriptionField, getString(R.string.victim_msg_enter_short_description_use_dictation));
                 return;
             }
             go(Screen.CONTEXT);
@@ -275,8 +283,8 @@ public final class VictimReportActivity extends AppCompatActivity {
         View step = inflateStep(R.layout.victim_step_context);
 
         LinearLayout place = step.findViewById(R.id.victim_location_card);
-        TextInputEditText address = field(place, "Address or landmark", draft.address,
-                "Street, room, or nearby landmark", 1, 300, value -> draft.address = value);
+        TextInputEditText address = field(place, getString(R.string.victim_msg_address_landmark), draft.address,
+                getString(R.string.victim_msg_street_room_nearby_landmark), 1, 300, value -> draft.address = value);
         // Keep the address field directly under the card title.
         View addressRow = (View) layoutOf(address).getParent();
         place.removeView(addressRow);
@@ -288,16 +296,16 @@ public final class VictimReportActivity extends AppCompatActivity {
         clearLocationButton.setOnClickListener(view -> {
             cancelLocation();
             draft.coordinates = null;
-            draft.locationNotice = "Coordinates removed.";
+            draft.locationNotice = getString(R.string.victim_msg_coordinates_removed);
             updateLocationControls();
         });
         locationStatus = step.findViewById(R.id.victim_location_status);
         updateLocationControls();
 
         LinearLayout medical = step.findViewById(R.id.victim_medical_card);
-        field(medical, "Allergies", draft.allergies, "", 1, 300, value -> draft.allergies = value);
-        field(medical, "Medications", draft.medications, "", 1, 300, value -> draft.medications = value);
-        field(medical, "Medical conditions or access needs", draft.conditions, "", 2, 600,
+        field(medical, getString(R.string.victim_msg_allergies), draft.allergies, "", 1, 300, value -> draft.allergies = value);
+        field(medical, getString(R.string.victim_msg_medications), draft.medications, "", 1, 300, value -> draft.medications = value);
+        field(medical, getString(R.string.victim_msg_medical_conditions_access_needs), draft.conditions, "", 2, 600,
                 value -> draft.conditions = value);
 
         generateButton = step.findViewById(R.id.victim_generate_button);
@@ -317,10 +325,10 @@ public final class VictimReportActivity extends AppCompatActivity {
         bindGenerationSource(step);
 
         LinearLayout facts = step.findViewById(R.id.victim_review_fields);
-        fact(facts, "Original description", draft.report.input().description());
+        fact(facts, getString(R.string.victim_msg_original_description), draft.report.input().description());
         for (IncidentReview.Field detail : IncidentReview.Field.values()) {
             String value = draft.review.get(detail);
-            TextInputEditText editor = field(facts, detail.label, value, detail.hint, detail.lines,
+            TextInputEditText editor = field(facts, getString(detail.label), value, getString(detail.hint), detail.lines,
                     Math.max(VictimReportFormat.SUMMARY_LIMIT, value.length()), updated -> {
                         draft.review.set(detail, updated);
                         if (!draft.exportBusy()) showExportStatus("");
@@ -341,7 +349,7 @@ public final class VictimReportActivity extends AppCompatActivity {
         jsonButton = step.findViewById(R.id.victim_json_button);
         jsonButton.setOnClickListener(view -> exportReport(ReportExport.Format.JSON));
         exportStatus = step.findViewById(R.id.victim_export_status);
-        exportStatus.setText(draft.export != null ? "Saving report…" : draft.exportNotice);
+        exportStatus.setText(draft.export != null ? getString(R.string.victim_msg_saving_report) : draft.exportNotice);
         updateExportButtons();
 
         bindProfileSummary(step);
@@ -366,16 +374,15 @@ public final class VictimReportActivity extends AppCompatActivity {
         title.setTextColor(ContextCompat.getColor(this, onContainer));
         message.setTextColor(ContextCompat.getColor(this, onContainer));
 
-        title.setText(usedFallback ? "Created with local fallback" : "AI-assisted draft");
+        title.setText(usedFallback ? getString(R.string.victim_msg_created_local_fallback) : getString(R.string.victim_msg_aiassisted_draft));
         String text;
         if (usedFallback) {
             text = draft.report.generationMessage();
             if (text == null || text.isBlank()) {
-                text = "The online AI service was unavailable, so SCENAR organized this report on the device.";
+                text = getString(R.string.victim_msg_online_ai_service_unavailable_so);
             }
         } else {
-            text = "SCENAR used the configured AI service to organize the information. "
-                    + "Review every field before continuing.";
+            text = getString(R.string.victim_msg_scenar_used_configured_ai_service);
         }
         message.setText(text);
     }
@@ -384,22 +391,22 @@ public final class VictimReportActivity extends AppCompatActivity {
         TextView status = step.findViewById(R.id.victim_profile_status);
         if (draft.profileUnavailable) {
             status.setVisibility(View.VISIBLE);
-            status.setText("The saved profile could not be loaded. You can continue without it or edit the profile.");
+            status.setText(getString(R.string.victim_msg_saved_profile_could_not_loaded));
         } else if (draft.profile.isEmpty()) {
             status.setVisibility(View.VISIBLE);
-            status.setText("No emergency profile saved.");
+            status.setText(getString(R.string.victim_msg_no_emergency_profile_saved));
         }
 
         EmergencyProfile profile = draft.profile;
         LinearLayout facts = step.findViewById(R.id.victim_profile_facts);
-        fact(facts, "Preferred name", VictimReportFormat.provided(profile.preferredName()));
-        fact(facts, "Blood type", VictimReportFormat.provided(profile.bloodType()));
-        fact(facts, "Allergies", VictimReportFormat.provided(profile.allergies()));
-        fact(facts, "Medications", VictimReportFormat.provided(profile.medications()));
-        fact(facts, "Medical conditions", VictimReportFormat.provided(profile.medicalConditions()));
-        fact(facts, "Accessibility needs", VictimReportFormat.provided(profile.accessibilityNeeds()));
-        fact(facts, "Emergency contact name", VictimReportFormat.provided(profile.emergencyContactName()));
-        fact(facts, "Emergency contact phone", VictimReportFormat.provided(profile.emergencyContactPhone()));
+        fact(facts, getString(R.string.victim_msg_preferred_name), VictimReportFormat.provided(profile.preferredName()));
+        fact(facts, getString(R.string.victim_msg_blood_type), VictimReportFormat.provided(profile.bloodType()));
+        fact(facts, getString(R.string.victim_msg_allergies), VictimReportFormat.provided(profile.allergies()));
+        fact(facts, getString(R.string.victim_msg_medications), VictimReportFormat.provided(profile.medications()));
+        fact(facts, getString(R.string.victim_msg_medical_conditions), VictimReportFormat.provided(profile.medicalConditions()));
+        fact(facts, getString(R.string.victim_msg_accessibility_needs), VictimReportFormat.provided(profile.accessibilityNeeds()));
+        fact(facts, getString(R.string.victim_msg_emergency_contact_name), VictimReportFormat.provided(profile.emergencyContactName()));
+        fact(facts, getString(R.string.victim_msg_emergency_contact_phone), VictimReportFormat.provided(profile.emergencyContactPhone()));
 
         step.findViewById(R.id.victim_edit_profile_button).setOnClickListener(view -> editProfile());
     }
@@ -423,23 +430,23 @@ public final class VictimReportActivity extends AppCompatActivity {
         View step = inflateStep(R.layout.victim_step_dispatch);
         LinearLayout status = step.findViewById(R.id.victim_dispatch_facts);
         IncidentReport shared = draft.practiceDispatch.sharedReport();
-        fact(status, "Incident type", VictimReportFormat.provided(shared.getIncidentType()));
-        fact(status, "Summary", VictimReportFormat.provided(shared.getSummary()));
-        fact(status, "People affected", VictimReportFormat.provided(shared.getPeopleAffected()));
-        fact(status, "Critical conditions",
+        fact(status, getString(R.string.victim_incident_type), VictimReportFormat.provided(shared.getIncidentType()));
+        fact(status, getString(R.string.victim_msg_summary), VictimReportFormat.provided(shared.getSummary()));
+        fact(status, getString(R.string.victim_msg_people_affected), VictimReportFormat.provided(shared.getPeopleAffected()));
+        fact(status, getString(R.string.victim_msg_critical_conditions),
                 VictimReportFormat.provided(String.join("\n", shared.getCriticalConditions())));
-        fact(status, "Hazards", VictimReportFormat.provided(String.join("\n", shared.getHazards())));
-        fact(status, "Address or landmark", VictimReportFormat.provided(shared.getLocationDescription()));
+        fact(status, getString(R.string.victim_msg_hazards), VictimReportFormat.provided(String.join("\n", shared.getHazards())));
+        fact(status, getString(R.string.victim_msg_address_landmark), VictimReportFormat.provided(shared.getLocationDescription()));
         String coordinates = VictimReportFormat.coordinates(shared.getLatitude(), shared.getLongitude());
-        fact(status, "Coordinates", coordinates.isEmpty() ? "None shared" : coordinates);
-        fact(status, "Medical flags", shared.getMedicalFlags().isEmpty()
-                ? "None shared" : String.join("\n", shared.getMedicalFlags()));
-        fact(status, "Missing information",
+        fact(status, getString(R.string.victim_msg_coordinates), coordinates.isEmpty() ? getString(R.string.victim_msg_none_shared) : coordinates);
+        fact(status, getString(R.string.victim_msg_medical_flags), shared.getMedicalFlags().isEmpty()
+                ? getString(R.string.victim_msg_none_shared) : String.join("\n", shared.getMedicalFlags()));
+        fact(status, getString(R.string.victim_msg_missing_information),
                 VictimReportFormat.provided(String.join("\n", shared.getMissingInformation())));
-        fact(status, "Uncertainties", VictimReportFormat.provided(String.join("\n", shared.getUncertainties())));
-        fact(status, "Emergency contact", draft.practiceDispatch.allowsContactNotification()
-                ? "The responder can simulate a notification. Contact details stay in the saved profile."
-                : "No notification requested.");
+        fact(status, getString(R.string.victim_msg_uncertainties), VictimReportFormat.provided(String.join("\n", shared.getUncertainties())));
+        fact(status, getString(R.string.victim_msg_emergency_contact), draft.practiceDispatch.allowsContactNotification()
+                ? getString(R.string.victim_msg_responder_simulate_notification_contact_details)
+                : getString(R.string.victim_msg_no_notification_requested));
 
         step.findViewById(R.id.victim_open_responder_button).setOnClickListener(view -> openResponderDemo());
         step.findViewById(R.id.victim_back_to_review_button).setOnClickListener(view -> go(Screen.REVIEW));
@@ -479,11 +486,10 @@ public final class VictimReportActivity extends AppCompatActivity {
                     draft.shareLocation, draft.shareMedicalFlags, draft.simulateContactNotification));
         } catch (PracticeDispatch.MissingEmergencyContact error) {
             new MaterialAlertDialogBuilder(this)
-                    .setTitle("Emergency contact unavailable")
-                    .setMessage("Add an emergency contact name and valid phone number in your profile, "
-                            + "or turn off contact notification to continue.")
-                    .setPositiveButton("Edit saved profile", (dialog, button) -> editProfile())
-                    .setNegativeButton("Back to review", null)
+                    .setTitle(getString(R.string.victim_msg_emergency_contact_unavailable))
+                    .setMessage(getString(R.string.victim_msg_add_emergency_contact_name_valid))
+                    .setPositiveButton(getString(R.string.victim_msg_edit_saved_profile), (dialog, button) -> editProfile())
+                    .setNegativeButton(getString(R.string.victim_back_to_review), null)
                     .show();
             return;
         }
@@ -504,11 +510,11 @@ public final class VictimReportActivity extends AppCompatActivity {
     private void startDictation() {
         Intent speech = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH)
                 .putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                .putExtra(RecognizerIntent.EXTRA_PROMPT, "Describe the practice incident");
+                .putExtra(RecognizerIntent.EXTRA_PROMPT, getString(R.string.victim_msg_describe_practice_incident));
         try {
             speechLauncher.launch(speech);
         } catch (ActivityNotFoundException | SecurityException error) {
-            draft.voiceNotice = "Speech input is unavailable on this device. You can type the description.";
+            draft.voiceNotice = getString(R.string.victim_msg_speech_input_unavailable_device_type);
             voiceStatus.setText(draft.voiceNotice);
             descriptionField.requestFocus();
         }
@@ -521,15 +527,15 @@ public final class VictimReportActivity extends AppCompatActivity {
                 : data.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS);
         if (activityResult.getResultCode() != RESULT_OK || results == null || results.isEmpty()
                 || results.get(0) == null || results.get(0).trim().isEmpty()) {
-            draft.voiceNotice = "No dictation was added. Try again or type your description.";
+            draft.voiceNotice = getString(R.string.victim_msg_no_dictation_added_try_again);
         } else {
             String existing = draft.description.trim();
             String spoken = results.get(0).trim();
             String combined = existing.isEmpty() ? spoken : existing + " " + spoken;
             descriptionField.setText(combined);
             draft.voiceNotice = combined.length() > DESCRIPTION_LIMIT
-                    ? "Description limit reached. Review the captured text."
-                    : "Dictation added. Review the captured text.";
+                    ? getString(R.string.victim_msg_description_limit_reached_review_captured)
+                    : getString(R.string.victim_msg_dictation_added_review_captured_text);
         }
         voiceStatus.setText(draft.voiceNotice);
     }
@@ -549,7 +555,7 @@ public final class VictimReportActivity extends AppCompatActivity {
     private void onLocationPermissionResult() {
         if (draft.screen != Screen.CONTEXT) return;
         if (DeviceLocator.hasPermission(this)) locator.start();
-        else locationMessage("Location permission was denied. Enter an address or landmark instead.");
+        else locationMessage(getString(R.string.victim_msg_location_permission_denied_enter_address));
     }
 
     private void cancelLocation() {
@@ -566,7 +572,7 @@ public final class VictimReportActivity extends AppCompatActivity {
         clearLocationButton.setVisibility(draft.coordinates == null ? View.GONE : View.VISIBLE);
         String message = draft.locationNotice;
         if (draft.coordinates != null) message += "\n" + VictimReportFormat.coordinates(draft.coordinates);
-        if (message.trim().isEmpty()) message = "Location is included only if you choose to add it.";
+        if (message.trim().isEmpty()) message = getString(R.string.victim_msg_location_included_choose_add);
         locationStatus.setText(message.trim());
     }
 
@@ -588,10 +594,10 @@ public final class VictimReportActivity extends AppCompatActivity {
         VictimMapSearch hospitals = VictimMapSearch.forHospitals(location);
         TextView intro = dialog.findViewById(R.id.routing_intro);
         intro.setText(incident == null
-                ? "No incident location is set. Your map app may use its own location settings."
-                : "Check your reviewed location before passing it to a map app.");
+                ? getString(R.string.victim_msg_no_incident_location_set_map)
+                : getString(R.string.victim_msg_check_reviewed_location_before_passing));
         if (incident != null) {
-            fact(dialog.findViewById(R.id.routing_facts), "Reviewed location", incident.query());
+            fact(dialog.findViewById(R.id.routing_facts), getString(R.string.victim_msg_reviewed_location), incident.query());
         }
         TextView routingStatus = dialog.findViewById(R.id.routing_status);
         View viewIncident = dialog.findViewById(R.id.routing_view_incident);
@@ -600,24 +606,24 @@ public final class VictimReportActivity extends AppCompatActivity {
         dialog.findViewById(R.id.routing_hospitals).setOnClickListener(view -> openMap(hospitals, routingStatus));
         dialog.findViewById(R.id.routing_help_source).setOnClickListener(view -> openExternal(
                 Uri.parse("https://support.google.com/maps/answer/4610185"), routingStatus,
-                "No app is available to open the help page."));
+                getString(R.string.victim_msg_no_app_available_open_help)));
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Maps and nearby hospitals")
+                .setTitle(getString(R.string.victim_maps_and_hospitals))
                 .setView(dialog)
-                .setNegativeButton("Back to review", null)
+                .setNegativeButton(getString(R.string.victim_back_to_review), null)
                 .show();
     }
 
     private void openMap(VictimMapSearch search, TextView routingStatus) {
         Uri uri = Uri.parse("geo:" + search.center() + "?q=" + Uri.encode(search.query()));
         Runnable open = () -> openExternal(uri, routingStatus,
-                "No compatible map app is available. Search for a hospital in your preferred map service.");
+                getString(R.string.victim_msg_no_compatible_map_app_available));
         if (search.usesIncidentLocation()) {
             new MaterialAlertDialogBuilder(this)
-                    .setTitle("Share location with Maps?")
-                    .setMessage("The map app will receive the reviewed address or coordinates.")
-                    .setNegativeButton("Cancel", null)
-                    .setPositiveButton("Open Maps", (dialog, which) -> open.run())
+                    .setTitle(getString(R.string.victim_msg_share_location_maps))
+                    .setMessage(getString(R.string.victim_msg_map_app_will_receive_reviewed))
+                    .setNegativeButton(getString(R.string.victim_msg_cancel), null)
+                    .setPositiveButton(getString(R.string.victim_msg_open_maps), (dialog, which) -> open.run())
                     .show();
         } else {
             open.run();
@@ -658,13 +664,13 @@ public final class VictimReportActivity extends AppCompatActivity {
 
         if (draft.description.trim().isEmpty()) {
             go(Screen.DETAILS);
-            showFieldError(descriptionField, "Enter a short description or use dictation.");
+            showFieldError(descriptionField, getString(R.string.victim_msg_enter_short_description_use_dictation));
             return;
         }
 
         if (locator.isRunning()) {
             cancelLocation();
-            locationMessage("Location request stopped. Only captured coordinates are included.");
+            locationMessage(getString(R.string.victim_msg_location_request_stopped_captured_coordinates));
         }
 
         VictimReportDraft.Input input = input();
@@ -683,10 +689,10 @@ public final class VictimReportActivity extends AppCompatActivity {
     private void setGenerating(boolean busy) {
         if (draft.screen != Screen.CONTEXT || generateButton == null) return;
         generateButton.setEnabled(!busy);
-        generateButton.setText(busy ? "Organizing report…" : getString(R.string.victim_generate_report));
+        generateButton.setText(busy ? getString(R.string.victim_msg_organizing_report) : getString(R.string.victim_generate_report));
         generationProgress.setVisibility(busy ? View.VISIBLE : View.GONE);
         generationStatus.setText(busy
-                ? "SCENAR is organizing the details. This may take a few seconds."
+                ? getString(R.string.victim_msg_scenar_organizing_details_take_few)
                 : draft.generationNotice);
         retryGenerationButton.setVisibility(!busy && draft.generationCanRetry ? View.VISIBLE : View.GONE);
         retryGenerationButton.setEnabled(!busy);
@@ -706,8 +712,7 @@ public final class VictimReportActivity extends AppCompatActivity {
 
             if (!report.input().equals(input())) {
                 draft.generationCanRetry = true;
-                draft.generationNotice = "Your details changed while the report was being generated. "
-                        + "Generate again to include the changes.";
+                draft.generationNotice = getString(R.string.victim_msg_details_changed_while_report_being);
                 setGenerating(false);
                 return;
             }
@@ -717,7 +722,7 @@ public final class VictimReportActivity extends AppCompatActivity {
             draft.exportNotice = "";
             draft.report = report;
             draft.review = new IncidentReview(report.toReviewedIncident(
-                    CATEGORY_LABELS[draft.category], report.summary()));
+                    getResources().getStringArray(R.array.victim_category_labels)[draft.category], report.summary()));
             draft.clearConsent();
             go(Screen.REVIEW);
         }));
@@ -766,7 +771,7 @@ public final class VictimReportActivity extends AppCompatActivity {
                     .putExtra(Intent.EXTRA_TITLE, format.fileName()));
         } catch (ActivityNotFoundException | SecurityException error) {
             draft.pendingExport = null;
-            showExportStatus("Could not open a save location. Try again.");
+            showExportStatus(getString(R.string.victim_msg_could_not_open_save_location));
         }
     }
 
@@ -776,7 +781,7 @@ public final class VictimReportActivity extends AppCompatActivity {
         draft.pendingExport = null;
         Uri uri = result.getData() == null ? null : result.getData().getData();
         if (result.getResultCode() == RESULT_OK && uri != null) saveTo(uri, export);
-        else showExportStatus("Save cancelled. Your report is still open.");
+        else showExportStatus(getString(R.string.victim_msg_save_cancelled_report_still_open));
     }
 
     private void showExportStatus(String message) {
@@ -802,7 +807,7 @@ public final class VictimReportActivity extends AppCompatActivity {
                 throw new CompletionException(error);
             }
         });
-        showExportStatus("Saving report…");
+        showExportStatus(getString(R.string.victim_msg_saving_report));
         observeExport(draft.export);
     }
 
@@ -810,18 +815,18 @@ public final class VictimReportActivity extends AppCompatActivity {
         task.whenComplete((unused, error) -> handler.post(() -> {
             if (isDestroyed() || draft.export != task) return;
             draft.export = null;
-            showExportStatus(error == null ? "Practice report saved."
-                    : "The report could not be saved. Try another file location.");
+            showExportStatus(error == null ? getString(R.string.victim_msg_practice_report_saved)
+                    : getString(R.string.victim_msg_report_could_not_saved_try));
         }));
     }
 
     private void confirmClear() {
         if (draft.exportBusy()) return;
         new MaterialAlertDialogBuilder(this)
-                .setTitle("Clear this practice report?")
-                .setMessage("All details in this draft will be cleared.")
-                .setNegativeButton("Keep report", null)
-                .setPositiveButton("Clear report", (dialog, button) -> {
+                .setTitle(getString(R.string.victim_msg_clear_practice_report))
+                .setMessage(getString(R.string.victim_msg_all_details_draft_will_cleared))
+                .setNegativeButton(getString(R.string.victim_msg_keep_report), null)
+                .setPositiveButton(getString(R.string.victim_msg_clear_report), (dialog, button) -> {
                     cancelLocation();
                     draft = viewModel.reset();
                     go(Screen.HOME);
